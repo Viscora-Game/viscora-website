@@ -88,6 +88,7 @@ th:first-child,td:first-child{padding-left:10px}
 summary{cursor:pointer;font-weight:650}
 details ol{margin:14px 0 0 24px;columns:2;gap:40px}
 [hidden]{display:none!important}
+@media(min-width:861px) and (max-width:1240px){.deniz{background-size:auto 70%}.giris{max-width:460px}}
 @media(max-width:860px){
  body{font-size:17px}header{padding:18px 0}nav{gap:20px}
  .giris{min-height:0;justify-content:flex-start;padding:14px 0 330px}.giris .logo{width:210px}.deniz{background-size:auto 640px;background-position:84% 100%}
