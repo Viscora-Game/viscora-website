@@ -95,6 +95,7 @@ tbody tr:nth-child(odd){background:linear-gradient(90deg,var(--wash),var(--wash)
 th:first-child,td:first-child{padding-left:10px}
 .i{display:inline-block;width:24px;height:24px;margin-right:10px;vertical-align:-6px;background:url(@K@assets/img/esya.png) 0 0/960px 24px;image-rendering:pixelated}
 .k{display:inline-block;width:48px;height:44px;margin:-4px 8px -6px 0;vertical-align:middle;background:url(@K@assets/img/koylu.png) 0 0/480px 48px;image-rendering:pixelated}
+.bildir{margin-top:72px;max-width:560px}.bildir h2{margin-bottom:14px}.bildir .sira{margin:20px 0 14px}
 .ara{font:inherit;width:min(380px,100%);padding:11px 18px;border:1px solid #d9b3c1;border-radius:99px;color:inherit;background:#fff}
 .sec{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px}
 .sec button{border:0;background:none;font:inherit;color:var(--soft);cursor:pointer;padding:4px 0}
