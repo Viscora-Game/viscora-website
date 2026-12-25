@@ -15,3 +15,7 @@ if(A){const kucuk=s=>s.toLocaleLowerCase(document.documentElement.lang),S=[...do
   s.querySelectorAll('tbody tr').forEach(r=>{const o=b||kucuk(r.textContent).includes(q);r.hidden=!o;n+=o});
   const o=b||n>0||kucuk([...s.querySelectorAll('p,li')].map(x=>x.textContent).join(' ')).includes(q);s.hidden=!o;var_+=o});yok.hidden=!!var_};
  const M=[...document.querySelectorAll('.sec button')];M.forEach(b=>b.onclick=()=>{M.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#ekinler tbody tr').forEach(r=>r.hidden=b.dataset.m!==''&&!r.dataset.m.includes(b.dataset.m))})}
+
+// Sigmayan tabloda saga dogru devam ettigini goster
+const TB=[...document.querySelectorAll('.tablo')];
+if(TB.length){const b=()=>TB.forEach(t=>{const s=t.scrollWidth-t.clientWidth>4;t.previousElementSibling.hidden=!s;t.classList.toggle('var',s&&t.scrollLeft<t.scrollWidth-t.clientWidth-8)});TB.forEach(t=>t.addEventListener('scroll',b,{passive:true}));addEventListener('resize',b);b()}
