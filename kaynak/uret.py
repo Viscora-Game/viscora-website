@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Viscora Games sitesini uretir:  python kaynak/uret.py
+Metinler, baglantilar, CV ve wiki bu dosyada. Cikti bir ust klasore yazilir."""
+import html, os, re, shutil, sys
+K = os.path.dirname(os.path.abspath(__file__)); S = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(K)
+SITE = 'https://viscoragame.com'
+INSTA, TIKTOK, YOUTUBE = 'https://www.instagram.com/viscora_games/', 'https://www.tiktok.com/@viscora_games', 'https://www.youtube.com/@viscora_games'
+GITHUB, PLAY_DEV = 'https://github.com/Viscora-Game', 'https://play.google.com/store/apps/dev?id=5656382228588702142'
+APPLE_DEV = 'https://apps.apple.com/us/developer/hamza-eren-karkin/id6839130891'
+LINKEDIN = 'https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/'
+MAIL = 'viscoragames@gmail.com'  # studyo adresi, CV sayfasinda da bu gorunur
+
+# Magaza baglantilari. Bos olan dugme gorunmez.
+MAGAZA = {
+  'oldrose-town': dict(ios='https://apps.apple.com/app/oldrose-town/id6846882710', play=''),
+  'maze-of-fear': dict(ios='', play='https://play.google.com/store/apps/details?id=com.mazeoffear.game'),
+  'hata-404':     dict(ios='', play=''),
+  'crown-of-ash': dict(ios='', play=''),
+}
+
+CV = dict(ad='Hamza Eren Karkın',
+  tr=dict(unvan='Oyun geliştiricisi, yazılım mühendisliği öğrencisi', ozet='Viscora Games adıyla mobil oyunlar tasarlıyor, yazıyor ve yayınlıyorum. Oyunlarımı çoğunlukla hazır motor kullanmadan, JavaScript ve HTML5 Canvas ile sıfırdan kuruyorum.',
+    deneyim=[('2025 – bugün','Viscora Games, kurucu ve geliştirici. Tasarım, kod, mağaza yayını ve tanıtım.')],
+    egitim=[('2023 – bugün','Bandırma Onyedi Eylül Üniversitesi, Yazılım Mühendisliği, 3. sınıf'),('2019 – 2023','Pendik Anadolu Lisesi, sayısal')],
+    beceri=[('Diller','JavaScript, TypeScript, Python, C#'),('Oyun','HTML5 Canvas, Three.js, WebGL, Unity'),('Web','React, Vite, Tailwind, FastAPI, MongoDB, Firebase'),('Mobil','Capacitor, App Store ve Google Play yayını, AdMob'),('Araçlar','Git, Blender, Photoshop, yapay zekâ destekli geliştirme')], dil=[('İngilizce','B2, sertifikalı')]),
+  en=dict(unvan='Game developer and software engineering student', ozet='I design, code and publish mobile games as Viscora Games. I build most of them from scratch in JavaScript and HTML5 Canvas, without an off-the-shelf engine.',
+    deneyim=[('2025 – present','Viscora Games, founder and developer. Design, code, store releases and promotion.')],
+    egitim=[('2023 – present','Bandırma Onyedi Eylül University, Software Engineering, third year'),('2019 – 2023','Pendik Anatolian High School, science and mathematics')],
+    beceri=[('Languages','JavaScript, TypeScript, Python, C#'),('Games','HTML5 Canvas, Three.js, WebGL, Unity'),('Web','React, Vite, Tailwind, FastAPI, MongoDB, Firebase'),('Mobile','Capacitor, App Store and Google Play releases, AdMob'),('Tools','Git, Blender, Photoshop, AI-assisted development')], dil=[('English','B2, certified')]),
+  diger=[('Gooz Climb','https://apps.apple.com/app/gooz-climb-pull-launch/id6839130889','App Store'),('Eşle Gitsin! 3D','https://play.google.com/store/apps/details?id=com.viscoragame.eslegitsin3d','Google Play')])
+
+O = {
+'oldrose-town': dict(ad='Oldrose Town', logo='oldrose-logo.webp', arka='oldrose-ada.webp', yt=dict(tr='55dumhNYt6M', en='55dumhNYt6M'), afis='oldrose-meydan.webp',
+  kareler=['oldrose-ahir','oldrose-sehir','oldrose-fkoy','oldrose-nine'], gizlilik='https://viscora-game.github.io/OldRose-Town---Cozy-2D-/gizlilik.html',
+  tr=dict(durum="App Store'da yayında, Google Play'de yakında", ozet='Solan pembe çınarın sırrını çöz, çiftliğini kur, köylülerle dost ol. Rahat tempolu, piksel bir çiftlik ve hikâye oyunu.',
+    alt=['Hayvan çiftliği: inekler ve tavuklar','Şehir ve pembe otobüs','Martı Köyü’nün iskeleleri','Gül Nine’nin mutfağı'],
+    oz=[('Ek, sula, topla','Havuçtan karpuza 17 ürün yetiştir, hayvanlarını büyüt, çiftliğini ve evini dilediğin gibi döşe.'),
+        ('Köyün hikâyesi','Gül Nine, Rüstem Usta, Selma Kaptan ve diğerleri. Her birinin kendi derdi, kendi hikâyesi var.'),
+        ('Gezilecek 29 yer','Orman, sahil, maden, Martı Köyü, Fener Burnu. Pembe otobüse binip şehre de inebilirsin.'),
+        ('Dört mevsim','Kar yağınca köy değişir, ekilecek ürünler de değişir. Şenlikleri kaçırma.'),
+        ('Oyun Evi','Yorulunca langırt, tavla, dart ya da atari oyna.'),
+        ('Acele yok','İnternetsiz oynanır. Kaybetmek de yok, geri sayım da.')],
+    tek=[('Tür','Çiftlik, hikâye'),('Platform','iPhone (iOS 16 ve üstü). Android yakında.'),('Fiyat','Ücretsiz, reklam içerir'),('Motor','Hazır motor kullanılmadı. HTML5 Canvas üstüne JavaScript ile yazıldı, telefona Capacitor ile paketlendi.'),('Görünüm','2D piksel çizim, oyuna özel 7 piksellik yazı tipi'),('Diller','Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca'),('Bağlantı','İnternetsiz oynanır')]),
+  en=dict(durum='Out on the App Store, coming to Google Play', ozet='Find out why the pink sycamore is fading, build your farm and befriend the villagers. An easygoing pixel farming and story game.',
+    alt=['The animal farm with cows and chickens','The city and the pink bus','The piers of Gull Village','Granny Rose’s kitchen'],
+    oz=[('Plant, water, harvest','Grow 17 crops from carrots to watermelons, raise animals, and furnish your farm and home your way.'),
+        ('A village of stories','Granny Rose, Captain Selma and the rest each have their own worries and their own story.'),
+        ('29 places to explore','A forest, a beach, a mine, Gull Village and Lighthouse Cape. Take the pink bus into the city, too.'),
+        ('Four seasons','Snow changes the village, and it changes what you can plant. Don’t miss the festivals.'),
+        ('The Game House','Take a break with foosball, backgammon, darts or an arcade machine.'),
+        ('No rush','It plays offline. You can’t lose, and nothing counts down.')],
+    tek=[('Genre','Farming, story'),('Platforms','iPhone (iOS 16 or later). Android is coming.'),('Price','Free, with ads'),('Engine','No off-the-shelf engine. Written in JavaScript on HTML5 Canvas and packaged for phones with Capacitor.'),('Look','2D pixel art with a custom 7-pixel typeface'),('Languages','Turkish, English, Spanish, Portuguese, German, French'),('Connection','Plays offline')]),
+  emek=['Görseller / Art: Assets from Bloomseed by <a href="https://cocophany.itch.io/bloomseed">Cocophany</a>. Mağara / Cave: Khwangwala. Ekinler / Crops: josehzz (CC0).']),
+
+'maze-of-fear': dict(ad='Maze of Fear 3D', arka='maze-kapak.webp', yt=dict(tr='S3Xcz3EwWjE', en='Exeo5Ebk4JQ'), afis='maze-wendigo.webp',
+  kareler=['maze-golge.webp','maze-ay.webp','maze-pembe.webp','maze-kapi.webp'], gizlilik='https://viscora-game.github.io/Maze-of-Fear/privacy-policy.html',
+  tr=dict(durum="Google Play'de", ozet='Harita yok. Hafıza yok. Sadece sönmekte olan bir ışık. Fenerinin pili bitmeden labirentin çıkışını bul.',
+    alt=['Fener ışığında Gölge Canavarı','Labirentin üstünde kanlı ay','Karanlık koridorda beliren gölge','Çıkış kapısı'],
+    oz=[('Gölge Canavarı','Karanlıkta saklanır. Fenerini üzerinde tut, ışıkta yanıp yok olsun.'),('Kör Avcı','Seni göremez ama duyar. Işık işe yaramaz. Sessiz kal.'),('Boynuzlu Wendigo','Derin mahzenlerde uyur. Daha hızlı, daha ağır, yakması daha zor.'),
+        ('20 seviye','Ay ışıklı harabelerden derin mahzenlere iniyorsun. Labirent rastgele kuruluyor.'),('Arkadaşınla gir','Çevrim içi co-op var. Sesli sohbet mesafeye göre kısılıyor, uzaklaşınca duyamazsın.'),('Labirentin sakinleri','Seslendirilmiş karakterlerle konuş, tüccardan pil ve halat al. Her sandığı açma.')],
+    tek=[('Tür','Birinci şahıs korku, labirent'),('Platform','Android'),('Motor','Three.js (WebGL) ve JavaScript'),('Görünüm','PlayStation 1 dönemi tarzı düşük poligon, gerçek zamanlı fener ışığı ve gölge'),('Çok oyunculu','WebRTC ile doğrudan oyuncudan oyuncuya bağlantı'),('Diller','Türkçe, İngilizce'),('Yaş','16+')]),
+  en=dict(durum='On Google Play', ozet='No map. No memory. Only a dying light. Find the way out of the maze before your flashlight runs dry.',
+    alt=['The Shadow Wraith caught in the flashlight','A blood moon above the maze','A shadow appears in the dark corridor','The exit door'],
+    oz=[('Shadow Wraith','It hides in the dark. Keep your beam on it and it burns away.'),('Blind Stalker','It can’t see you, but it can hear you. Light does nothing. Stay silent.'),('Antlered Wendigo','It sleeps in the deep crypts. Faster, heavier, harder to burn.'),
+        ('20 levels','You go down from moonlit ruins to deep crypts, and the maze is randomly built.'),('Bring a friend','Online co-op with voice chat that fades with distance. Wander off and you lose each other.'),('Souls in the maze','Talk to voiced characters and buy batteries and rope from the merchant. Don’t open every chest.')],
+    tek=[('Genre','First-person horror, maze'),('Platform','Android'),('Engine','Three.js (WebGL) and JavaScript'),('Look','PlayStation 1-era low poly with real-time flashlight and shadows'),('Multiplayer','Direct player-to-player connection over WebRTC'),('Languages','English, Turkish'),('Age','16+')]),
+  emek=['CC BY 4.0 3D modeller / models: “Terrifying Hooded Horror Woman” tyajik, “PSX Snatcher” Phu.99, “The Human-Deer” ceeleste, “Old wooden Door” Ellie3D, “Ivy” dangry, “Gate_01” Blulike1969, “Torch” ve “Skull” bumstrum, “Ferns lowpoly model” adam127, “Old Well with Hanging Bucket” glowbox3d, “Stone Altar” TheoClarke (Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Dokular / Textures: Poly Haven (CC0).']),
+
+'hata-404': dict(ad='Hata 404', arka='hata-kapak.webp', yt=dict(tr='lik4bJo2LyY', en='TYWeTGEYH-w'), afis='hata-savas-{l}.webp',
+  kareler=['hata-patron','hata-anakart','hata-agac','hata-savas'], gizlilik='https://viscora-game.github.io/Hata-404-Tower-Defense-/privacy.html',
+  tr=dict(durum="Google Play'de yakında", ozet='Sistemin saldırı altında. USB bellekten işlemciye kadar gerçek donanım parçalarının içinde kulelerini kur, virüsleri çekirdeğe ulaşmadan durdur.',
+    alt=['Ekran kartında patron savaşı','Anakart haritası ve bölümler','Yetenek ağacı','Ağ kartında savunma'],
+    oz=[('11 savunma','Tarayıcı, Avcı Ajan, Güvenlik Duvarı, Karantina, Manyetik Ray. Her birinin görevi ayrı, görünüşü de seviyeyle değişiyor.'),('17 tehdit','Görünmez casuslar, bölünen botnetler, zırhlı rootkitler. Fidye yazılımı ise patron olarak geliyor.'),('33 bölüm','İki anakart, 11 donanım parçası. Bitince sonu olmayan Stres Testi açılıyor.'),
+        ('Bayt ve RAM','Kuleler Bayt’la kurulur ama RAM harcar. Bellek dolarsa sistem ağırlaşır.'),('Hız aşırt','Savaşın ortasında bir kuleye dokunup hızını aşırt. Sıkışınca Tam Tarama’yı ateşle.'),('Dallanan ağaçlar','9 kademeli yetenek ve bellek ağaçlarıyla kendi savunmanı kur.')],
+    tek=[('Tür','Kule savunması, strateji'),('Platform','Android'),('Motor','Hazır motor kullanılmadı. HTML5 Canvas ve JavaScript.'),('Görünüm','Devre kartları, parçalar ve düşmanlar kodla çiziliyor'),('Ses','Efektler dosyadan çalınmıyor, WebAudio ile o anda üretiliyor'),('Düşman yolları','Her harita bir graf. Yollar Dijkstra algoritmasıyla hesaplanıyor.'),('Bağlantı','İnternetsiz oynanır')]),
+  en=dict(durum='Coming to Google Play', ozet='Your system is under attack. Build towers inside real computer parts, from a USB stick to the CPU, and stop the viruses before they reach the core.',
+    alt=['A boss fight on the graphics card','The motherboard map and its stages','The skill tree','Defending the network card'],
+    oz=[('11 defenses','Scanner, Hunter Agent, Firewall, Quarantine, Magnetic Rail. Each has its own job and changes its look as it levels up.'),('17 threats','Invisible spyware, splitting botnets, armored rootkits. Ransomware shows up as a boss.'),('33 stages','Two motherboards, 11 hardware parts. After that, the endless Stress Test opens.'),
+        ('Bytes and RAM','Towers cost Bytes to build and RAM to run. Fill the memory and the system slows down.'),('Overclock','Tap a tower mid-battle to overclock it. In a tight spot, fire the Full Scan.'),('Branching trees','Shape your own defense with nine-tier skill and memory trees.')],
+    tek=[('Genre','Tower defense, strategy'),('Platform','Android'),('Engine','No off-the-shelf engine. HTML5 Canvas and JavaScript.'),('Look','Circuit boards, parts and enemies are drawn in code'),('Sound','Effects aren’t played from files, they are synthesized live with WebAudio'),('Enemy paths','Every map is a graph, and routes are computed with Dijkstra’s algorithm.'),('Connection','Plays offline')]),
+  emek=[]),
+
+'crown-of-ash': dict(ad='Crown of Ash', arka='crown-kapak.webp', kucuk='crown-kucuk.webp', mp4='crown-oynanis.mp4', afis='crown-boss-{l}.webp',
+  kareler=['crown-savas','crown-harita','crown-ekip','crown-dizilim'], gizlilik='https://viscora-game.github.io/K-l-Tac-/gizlilik.html',
+  tr=dict(durum="Google Play'de yakında", ozet='Taç yandı, krallık küle döndü. Ekibini kur, karolara diz, 200 bölümlük piksel haritada kül olmuş tacın izini sür.',
+    alt=['Mavi Yarık’ta savaş','Bölge haritası','Ekip ekranı','Savaş öncesi dizilim'],
+    oz=[('Savaşı sen kurarsın','Ekibin kendi kendine dövüşür. Kimin öne geçeceğine ve büyük yeteneğin ne zaman patlayacağına sen karar verirsin.'),('20 bölge, 200 bölüm','Buzda yavaşlar, lavda can kaybedersin. Her bölge savaşın kuralını değiştirir.'),('20 dev boss','Yeri işaretlediğinde kaç, hazırlanırken vur ve hamlesini boz.'),
+        ('24 yoldaş','Sekiz ırktan kendi kahramanını yarat. Yol boyunca yenileri katılır, sahaya altısı çıkar.'),('Eşya birleştir','Aynı eşyadan üç tane, bir üst nadirlik demek. En üstü Efsanevi.'),('Sonsuz nöbet','Sen yokken de ekibin altın ve tecrübe toplar.')],
+    tek=[('Tür','Idle RPG, strateji'),('Platform','Android'),('Motor','Hazır motor ve dış kütüphane kullanılmadı. HTML5 Canvas ve JavaScript.'),('Görünüm','Yandan görünümlü piksel çizim'),('Denge','Bölümlerin zorluğu, oyunu baştan sona oynayan otomatik testlerle ölçülüyor'),('Diller','Türkçe, İngilizce'),('Bağlantı','İlk açılıştan sonra internetsiz oynanır')]),
+  en=dict(durum='Coming to Google Play', ozet='The crown burned and the kingdom turned to ash. Build a party, set the board and follow the burnt crown across 200 pixel stages.',
+    alt=['A battle in the ice','The region map','The party screen','Placing the party before a battle'],
+    oz=[('You set the battle','Your party fights on its own. You decide who stands in front and when an ultimate goes off.'),('20 regions, 200 stages','Ice slows you, lava burns you. Every region changes the rules of the fight.'),('20 giant bosses','Run when they mark the ground, strike while they wind up and break the attack.'),
+        ('24 companions','Create your own hero from eight races. More join along the way, and six take the field.'),('Merge gear','Three of the same item make one of the next rarity, all the way to Legendary.'),('Endless watch','Your party gathers gold and experience while you are away.')],
+    tek=[('Genre','Idle RPG, strategy'),('Platform','Android'),('Engine','No off-the-shelf engine or outside libraries. HTML5 Canvas and JavaScript.'),('Look','Side-view pixel art'),('Balance','Stage difficulty is measured by automated tests that play the game from start to finish'),('Languages','Turkish, English'),('Connection','Plays offline after the first launch')]),
+  emek=[]),
+}
+
+# --- Wiki verisi: oyunun 215 numarali paketinden (25 Aralik 2026) cikarildi.
+# ad: (tr, en)
+ESYA = 'havuc domates misir salgam cilek patlican aycicegi patates salatalik bugday gul pirinc kahve ananas lale uzum karpuz yumurta sut balik altin odun tas kristal kabuk ekmek yun oyumurta komur demir altintas elmas corba recel mekmek bugulama borek un kurabiye kuymak'.split()
+AD = dict(havuc=('Havuç','Carrot'), domates=('Domates','Tomato'), misir=('Mısır','Corn'), salgam=('Şalgam','Turnip'), cilek=('Çilek','Strawberry'), patlican=('Patlıcan','Eggplant'), aycicegi=('Ayçiçeği','Sunflower'), patates=('Patates','Potato'), salatalik=('Salatalık','Cucumber'), bugday=('Buğday','Wheat'), gul=('Gül','Rose'), pirinc=('Pirinç','Rice'), kahve=('Kahve','Coffee'), ananas=('Ananas','Pineapple'), lale=('Mor lale','Purple tulip'), uzum=('Üzüm','Grapes'), karpuz=('Karpuz','Watermelon'),
+  yumurta=('Yumurta','Egg'), sut=('Süt','Milk'), balik=('Balık','Fish'), altin=('Altın balık','Goldfish'), odun=('Odun','Wood'), tas=('Taş','Stone'), kristal=('Kristal','Crystal'), kabuk=('Deniz kabuğu','Seashell'), ekmek=('Ekmek','Bread'), yun=('Yün','Wool'), oyumurta=('Ördek yumurtası','Duck egg'), komur=('Kömür','Coal'), demir=('Demir','Iron'), altintas=('Altın taşı','Gold ore'), elmas=('Elmas','Diamond'),
+  corba=('Çorba','Soup'), recel=('Reçel','Jam'), mekmek=('Mısır ekmeği','Cornbread'), bugulama=('Buğulama','Steamed fish'), borek=('Börek','Borek'), un=('Mısır unu','Cornmeal'), kurabiye=('Mısır kurabiyesi','Corn cookies'), kuymak=('Kuymak','Kuymak'))
+MEVSIM = [('Bahar','Spring'), ('Yaz','Summer'), ('Sonbahar','Fall'), ('Kış','Winter')]
+# ekin: mevsimler, tohum fiyati, satis, buyume saniyesi, tohumu acma bedeli (-1: Yusuf'un bahcesi)
+EKIN = [('havuc',[0,2,3],0,9,240,0),('domates',[0,1],3,26,450,40),('salatalik',[0,1],4,30,450,80),('salgam',[0,2,3],5,42,600,100),('patates',[0,2,3],7,55,900,130),('misir',[1,2],8,62,900,150),('bugday',[1,2],6,54,900,200),('cilek',[0,1],12,88,1200,300),('gul',[0,1],14,94,1200,500),('patlican',[1,2],18,150,1800,600),('pirinc',[1,2],16,142,1800,800),('aycicegi',[1],30,250,3000,1200),('kahve',[],24,210,2400,1500),('ananas',[],36,286,3000,2500),('lale',[0],20,275,2400,-1),('uzum',[2],26,338,2700,-1),('karpuz',[1],40,475,3000,-1)]
+HAYVAN = [(('Tavuk','Chicken'),'yumurta',90,220,4),(('Ördek','Duck'),'oyumurta',75,265,6),(('Koyun','Sheep'),'yun',135,441,4),(('İnek','Cow'),'sut',179,353,3)]
+# koylu: ad, yer, en sevdigi, begendigi, dogum gunu (mevsim, gun), bes kalp hediyesi
+KOYLU = [(('Gül Nine','Granny Rose'),('Köy meydanı','Village square'),['cilek','kurabiye'],['sut','havuc','borek'],(0,5),('400 altın','400 coins')),
+ (('Ayşe','Ayşe'),('Köy meydanı, çiftlik','Village square, farm'),['aycicegi'],['cilek','yumurta','recel'],(1,2),('Çiçek tacı','Flower crown')),
+ (('Kemal','Kemal'),('Çiftlik, köy meydanı','Farm, village square'),['altin','bugulama'],['balik','misir','kuymak'],(2,3),('Hasır şapka','Straw hat')),
+ (('Defne','Defne'),('Köy meydanı, çiftlik','Village square, farm'),['yun','borek'],['cilek','domates'],(3,5),('Kazak','Sweater')),
+ (('Can','Can'),('Çiftlik, köy meydanı','Farm, village square'),['kristal','recel','kurabiye'],['cilek','oyumurta'],(1,6),('6 kristal','6 crystals')),
+ (('Zeynep','Zeynep'),('Hayvan çiftliği','Animal farm'),['sut'],['misir','havuc','corba'],(2,6),('12 süt','12 milk')),
+ (('İdris','İdris'),('Orman','Forest'),['patlican','corba'],['yumurta','tas','kuymak'],(3,2),('50 odun','50 wood')),
+ (('Mert','Mert'),('Çiftlik','Farm'),['misir'],['patlican','salgam','mekmek'],(0,2),('5 ayçiçeği','5 sunflowers')),
+ (('Elif','Elif'),('Hayvan çiftliği','Animal farm'),['oyumurta','mekmek'],['yun','sut'],(0,7),('10 yün','10 wool')),
+ (('Rüstem Usta','Master Rüstem'),('Demirci yolu','Smith’s road'),['altintas'],['komur','demir','corba'],(1,4),('3 elmas','3 diamonds'))]
+YEMEK = [('corba',[('havuc',3),('sut',1)],80,('Baştan açık','Open from the start')),('recel',[('cilek',2)],280,('Gül Nine ile 1 kalp','1 heart with Granny Rose')),('mekmek',[('misir',2),('yumurta',1)],210,('Gül Nine ile 2 kalp','2 hearts with Granny Rose')),('bugulama',[('balik',2),('domates',1)],65,('Gül Nine ile 3 kalp','3 hearts with Granny Rose')),('borek',[('yumurta',2),('sut',1),('patates',2)],230,('Tarif yan görevi','The recipe side quest')),('kurabiye',[('un',1),('yumurta',1)],500,('Değirmenden ilk un','First flour from the mill')),('kuymak',[('un',1),('sut',2)],560,('Değirmenden ilk un','First flour from the mill'))]
+MADEN = [('komur',8,3,('Tahta kazma','Wooden pickaxe')),('demir',14,5,('Tahta kazma','Wooden pickaxe')),('altintas',30,8,('Demir kazma','Iron pickaxe')),('elmas',90,15,('Altın kazma','Gold pickaxe'))]
+ALET = [(('Demir','Iron'),150,[('komur',6),('demir',6)],4),(('Altın','Gold'),400,[('komur',10),('altintas',8)],3),(('Elmas','Diamond'),900,[('komur',14),('elmas',4)],2)]
+YER = [(('Çiftlik ve ev','Farm and home'),('Tarlan, evin ve küçük bir gölet. Sağ alttaki SÜSLE düğmesiyle döşersin.','Your field, your house and a small pond. Use Decorate to furnish them.')),
+ (('Köy meydanı','Village square'),('Pembe çınar, pazar tezgâhları ve köylülerin çoğu burada.','Home of the pink plane tree, the market stalls and most villagers.')),
+ (('Hayvan çiftliği','Animal farm'),('Kümes, ağıl ve ördek göleti. Zeynep ile Elif burada çalışır.','Coop, pens and a duck pond, looked after by Zeynep and Elif.')),
+ (('Eski Tarlalar','Old Fields'),('İkinci tarla ve mısır unu öğüten değirmen.','A second field and the mill that grinds cornmeal.')),
+ (('Orman ve Kayalık Orman','Forest and Rocky Forest'),('Odun kesilir, gölette balık tutulur. Mağara yolun sonundadır.','Chop wood and fish in the pond. The cave is at the end of the path.')),
+ (('Mağara ve Alt Maden','Cave and Lower Mine'),('Taş, kristal, kömür, demir, altın ve elmas. Huysuz jölelere dikkat.','Stone, crystal, coal, iron, gold and diamonds. Mind the grumpy slimes.')),
+ (('Demirci Yolu','Smith’s Road'),('Rüstem Usta’nın atölyesi ve Oyun Evi.','Master Rüstem’s workshop and the Game House.')),
+ (('Sera ve Yusuf’un bahçesi','Greenhouse and Yusuf’s garden'),('Serada her mevsimin ekini yetişir. Nadir tohumlar bahçede saklı.','Everything grows in the greenhouse all year. Rare seeds are hidden in the garden.')),
+ (('Sahil ve Nazlı’nın Adası','Beach and Nazlı’s Island'),('Balık, deniz kabuğu ve sandalla gidilen bir ada.','Fish, seashells and an island you reach by rowboat.')),
+ (('Köy Parkı','Village Park'),('Banklar, oyun alanı, basket ve penaltı.','Benches, a playground, basketball and penalty kicks.')),
+ (('Otogar, şehir ve müze','Bus station, city and museum'),('Pembe otobüsle gidilir. Dükkânlardan aldıkların koliyle çiftliğe gelir.','Take the pink bus. What you buy in the shops is delivered to your farm.')),
+ (('Martı Köyü ve Fener Burnu','The fishing village and lighthouse cape'),('Fener Adası’nın köyü, korusu, gelgit kıyısı ve gizli geçitleri.','The lighthouse island, with its village, grove, tidal shore and hidden passages.'))]
+BOLUM = [('Solan Çınar','The Fading Plane Tree'),('Fenerin Işığı','The Light of the Lantern'),('Dedenin Defteri','Grandfather’s Notebook'),('Unutulan Söz','The Forgotten Promise'),('Hep Birlikte','All Together'),('Tuzlu Mektup','The Salty Letter'),('Mavi Işık','The Blue Light'),('Geç Kalan Söz','A Promise Kept Late'),('Karşı Kıyının Işığı','The Light on the Far Shore'),('Adanın Sakinleri','The Islanders'),('Yavaş Yolcu','The Slow Traveler'),('Uzaktaki Işık','The Distant Light'),('Hiç Sönmeyen Fener','The Lantern That Never Goes Out'),('Kayıp Sayfalar','The Missing Pages'),('İki Fener Konuşur','Two Lighthouses Talk'),('Martı’nın Sandığı','The Seagull’s Chest')]
+
+SIRA = list(O)
+Y = {
+'tr': dict(oyunlar='Oyunlar', iletisim='İletişim', dil='English', incele='Oyunu incele', fragman='Fragmanı izle', oynanis='Oynanışı izle', play="Google Play'den indir", ios="App Store'dan indir",
+  baslik='Viscora Games | Mobil oyunlar', acik='Viscora Games oyunları: Oldrose Town, Maze of Fear 3D, Hata 404 ve Crown of Ash.', h1='Solan pembe çınarın sırrını çöz, çiftliğini kur.', diger='Diğer oyunlar', sonp='Bir hata bulduysan ya da aklında bir fikir varsa yaz.',
+  neler='Oyunda neler var', kareler='Ekran görüntüleri', teknik='Nasıl yapıldı', emek='Emeği geçenler', gizlilik='Gizlilik politikası', kapat='Kapat', once='Önceki', sonra='Sonraki', buyut='Büyüt', deneyim='Deneyim', egitim='Eğitim', beceri='Beceriler', dilr='Yabancı dil', yazdir='PDF olarak kaydet', yok='Bu sayfa labirentte kaybolmuş', yokp='Aradığın adres yok ya da taşındı.', yokb='Ana sayfaya dön'),
+'en': dict(oyunlar='Games', iletisim='Contact', dil='Türkçe', incele='See the game', fragman='Watch the trailer', oynanis='Watch gameplay', play='Get it on Google Play', ios='Download on the App Store',
+  baslik='Viscora Games | Mobile games', acik='Games by Viscora Games: Oldrose Town, Maze of Fear 3D, Hata 404 and Crown of Ash.', h1='Find out why the pink sycamore is fading, and build your farm.', diger='Other games', sonp='Found a bug or have an idea? Write to us.',
+  neler='What’s in the game', kareler='Screenshots', teknik='How it’s made', emek='Credits', gizlilik='Privacy policy', kapat='Close', once='Previous', sonra='Next', buyut='Enlarge', deneyim='Experience', egitim='Education', beceri='Skills', dilr='Languages', yazdir='Save as PDF')}
+e = html.escape
+CSS = re.sub(r'\n\s*', '', open(K + '/stil.css', encoding='utf-8').read()); JS = open(K + '/betik.js', encoding='utf-8').read()
+
+def boyut(yol):  # webp/png olculeri: sayfa yuklenirken kaymasin
+    b = open(f'{S}/assets/img/{yol}', 'rb').read(40)
+    if b[:4] == b'\x89PNG': return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    if b[12:16] == b'VP8 ': return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+    if b[12:16] == b'VP8X': return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+    n = int.from_bytes(b[21:25], 'little'); return (n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1
+def img(kok, yol, alt='', ek=''):
+    w, h = boyut(yol); return f'<img src="{kok}assets/img/{yol}" width="{w}" height="{h}" alt="{e(alt)}"{ek}>'
+ILK, SON = ' fetchpriority="high"', ' decoding="async" fetchpriority="low"'  # hepsi hemen iner, once ustteki
+LOGO = ' class="logo"'
+def R(ad, l): return (ad if ad.endswith('.webp') else ad + '-{l}.webp').replace('{l}', l)
+
+def sayfa(l, yol, baslik, acik, resim, govde, js=False, gizlilik='', tema='', ust=''):
+    t = Y[l]; kok = '../' if l == 'en' else ''; ana = kok + ('en/' if l == 'en' else ''); url = lambda x: f'{SITE}/{"en/" if x == "en" else ""}{yol}'.replace('index.html', '')
+    diger = kok + ('en/' if l == 'tr' else '') + yol; dl = 'en' if l == 'tr' else 'tr'
+    g = f'<a href="{gizlilik}">{t["gizlilik"]}</a>' if gizlilik else ''
+    font = lambda f: f'<link rel="preload" href="{kok}assets/font/{f}" as="font" type="font/woff2" crossorigin>'
+    return f'''<!doctype html>
+<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(baslik)}</title><meta name="description" content="{e(acik)}">
+{font('schibsted-grotesk-latin-wght-normal.woff2')}{font('schibsted-grotesk-latin-ext-wght-normal.woff2')}
+<style>{CSS.replace('@K@', kok)}</style>
+<link rel="canonical" href="{url(l)}"><link rel="alternate" hreflang="tr" href="{url('tr')}"><link rel="alternate" hreflang="en" href="{url('en')}"><link rel="alternate" hreflang="x-default" href="{url('en')}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Viscora Games"><meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(acik)}"><meta property="og:image" content="{SITE}/assets/img/{resim}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{kok}assets/img/ikon.png">
+<script type="speculationrules">{{"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script></head>
+<body{f' class="t-{tema}"' if tema else ''}>{'<div class="deniz">' if ust else ''}<div class="w"><header><a class="ad" href="{ana}index.html">Viscora Games</a><nav><a href="{ana}index.html#oyunlar">{t['oyunlar']}</a><a href="{ana}wiki.html">Wiki</a><a href="{ana}cv.html">CV</a><a href="{diger}" lang="{dl}" hreflang="{dl}">{t['dil']}</a></nav></header>{ust + '</div></div><div class="w">' if ust else ''}
+<main>{govde}</main>
+<footer id="iletisim">{'' if tema else img(kok, 'kedi.png', '', ' class="kedi"')}<h2>{t['iletisim']}</h2><p class="soft">{t['sonp']} <a href="mailto:{MAIL}">{MAIL}</a></p>
+<div class="sira"><a href="{INSTA}">Instagram</a><a href="{TIKTOK}">TikTok</a><a href="{YOUTUBE}">YouTube</a><a href="{GITHUB}">GitHub</a><a href="{APPLE_DEV}">App Store</a><a href="{PLAY_DEV}">Google Play</a>{g}</div></footer></div>
+{f'<script>{JS}</script>' if js else ''}</body></html>'''
+
+def dugme(k, l):
+    m, t = MAGAZA[k], Y[l]; return ''.join(f'<a class="btn" href="{m[a]}">{t[a]}</a>' for a in ('ios', 'play') if m[a])
+
+def anasayfa(l):
+    t = Y[l]; kok = '../' if l == 'en' else ''; x = O['oldrose-town'][l]
+    cumle = lambda k: O[k][l]['ozet'].split('. ')[-1 if k == 'maze-of-fear' else 0].rstrip('.') + '.'
+    ot = ''.join(f'<a href="{k}.html">{img(kok, O[k].get("kucuk") or R(O[k]["arka"], l), "", SON)}<h3>{O[k]["ad"]}</h3><p class="soft">{cumle(k)}</p><p>{O[k][l]["durum"]}</p></a>' for k in SIRA[1:])
+    ust = f'''<div class="giris"><a href="oldrose-town.html">{img(kok, 'oldrose-logo.webp', 'Oldrose Town', LOGO)}</a><h1>{t['h1']}</h1><p>{x['ozet'].split('. ')[-1]} {x['durum']}.</p>
+<div class="sira">{dugme('oldrose-town', l)}<a href="oldrose-town.html">{t['incele']}</a></div></div>'''
+    return sayfa(l, 'index.html', t['baslik'], t['acik'], 'oldrose-ada.webp', f'''<section id="oyunlar"><h2>{t['diger']}</h2><div class="oyunlar">{ot}</div></section>''', ust=ust)
+
+def oyun(k, l):
+    d, x, t = O[k], O[k][l], Y[l]; kok = '../' if l == 'en' else ''; yt = d.get('yt', {}).get(l); izle = t['fragman'] if yt else t['oynanis']
+    bas = f'<h1>{img(kok, d["logo"], d["ad"], LOGO)}</h1>' if d.get('logo') else f'<h1>{d["ad"]}</h1>'
+    vid = f'<a class="oynat" href="https://www.youtube.com/watch?v={yt}" data-yt="{yt}" data-ad="{d["ad"]}">' if yt else f'<a class="oynat" href="{kok}assets/video/{d["mp4"]}">'
+    kar = ''.join(f'<button type="button" aria-label="{t["buyut"]}: {e(a)}">{img(kok, R(n, l), a, SON)}</button>' for n, a in zip(d['kareler'], x['alt']))
+    ek = '<a href="wiki.html">Oldrose Town Wiki</a>' if k == 'oldrose-town' else ''
+    emek = f'<section class="emek"><h2>{t["emek"]}</h2>{"".join(f"<p>{m}</p>" for m in d["emek"])}</section>' if d['emek'] else ''
+    return sayfa(l, k + '.html', f'{d["ad"]} | Viscora Games', x['ozet'], R(d['arka'], l), f'''<div class="kapak">{bas}<p>{x['ozet']}</p><p class="soft">{x['durum']}</p><div class="sira">{dugme(k, l)}{ek}</div></div>
+<section>{vid}{img(kok, R(d['afis'], l), '', ILK)}<span class="btn">{izle}</span></a></section>
+<section><h2>{t['neler']}</h2><div class="ozet">{''.join(f'<div><h3>{a}</h3><p>{b}</p></div>' for a, b in x['oz'])}</div></section>
+<section><h2>{t['kareler']}</h2><div class="kareler">{kar}</div></section>
+<section><h2>{t['teknik']}</h2><dl>{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in x['tek'])}</dl></section>{emek}
+<dialog aria-label="{t['kareler']}"><img alt=""><div><button type="button">{t['once']}</button><button type="button">{t['sonra']}</button><button type="button">{t['kapat']}</button></div></dialog>''', True, d['gizlilik'], {'maze-of-fear': 'maze', 'hata-404': 'hata', 'crown-of-ash': 'crown'}.get(k, ''))
+
+def cv(l):
+    c, t = CV[l], Y[l]; kok = '../' if l == 'en' else ''
+    dl = lambda b, v, ek='': f'<section class="cvs"{ek}><h2>{b}</h2><dl>{"".join(f"<dt>{a}</dt><dd>{x}</dd>" for a, x in v)}</dl></section>'
+    oy = [(f'<a href="{k}.html">{O[k]["ad"]}</a>', f'{dict(O[k][l]["tek"])["Tür" if l == "tr" else "Genre"]}. {O[k][l]["durum"]}.') for k in SIRA] + [(f'<a href="{u}">{a}</a>', m) for a, u, m in CV['diger']]
+    return sayfa(l, 'cv.html', f'{CV["ad"]} | CV', c['ozet'], 'oldrose-ada.webp', f'''<div class="cv"><div><h1>{CV['ad']}</h1><p>{c['unvan']}</p><p class="soft">{c['ozet']}</p>
+<div class="sira"><button class="btn" type="button" onclick="print()">{t['yazdir']}</button><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="#iletisim">{t['iletisim']}</a></div></div>{img(kok, 'hamza-eren-karkin.webp', CV['ad'], ILK)}</div>
+{dl(t['deneyim'], c['deneyim'], ' style="margin-top:72px"')}{dl(t['egitim'], c['egitim'])}{dl(t['oyunlar'], oy)}{dl(t['beceri'], c['beceri'])}{dl(t['dilr'], c['dil'])}''')
+
+def wiki(l):
+    i = 0 if l == 'tr' else 1; T = lambda tr, en: (tr, en)[i]; sayi = lambda v: f'{v:g}'.replace('.', ',') if i == 0 else f'{v:g}'
+    kucuk = lambda s: s.replace('İ', 'i').replace('I', 'ı').lower() if i == 0 else s.lower()
+    ik = lambda k: f'<span class="i" style="background-position:-{ESYA.index(k) * 24}px 0"></span>'
+    es = lambda k: ik(k) + AD[k][i]; liste = lambda L: ', '.join(AD[k][i] if n == 0 else kucuk(AD[k][i]) for n, k in enumerate(L)); mal = lambda L: ', '.join(f'{n} {kucuk(AD[k][i])}' for k, n in L)
+    altin = lambda v: T(f'{v} altın', f'{v} coins'); gun = lambda sn: f'{sayi(sn / 600)} {T("gün", "day" if sn == 600 else "days")}'
+    tablo = lambda b, s: f'<div class="tablo"><table><thead><tr>{"".join(f"<th>{x}</th>" for x in b)}</tr></thead><tbody>{"".join(s)}</tbody></table></div>'
+    tr = lambda h, ek='': f'<tr{ek}>{"".join(f"<td>{x}</td>" for x in h)}</tr>'
+    ekin = [tr([es(k), altin(a) if a else T('Bedava', 'Free'), altin(s), gun(g), ', '.join(MEVSIM[m][i] for m in mv) or T('Yalnız sera', 'Greenhouse only'), T('Yusuf’un bahçesi', 'Yusuf’s Garden') if u < 0 else altin(u) if u else T('Baştan açık', 'From the start')], f' data-m="{"".join(map(str, mv))}"') for k, mv, a, s, g, u in EKIN]
+    hay = [tr([ad[i], es(u), altin(f), T(f'{round(sn / 60)} dakikada bir', f'every {round(sn / 60)} minutes'), n]) for ad, u, f, sn, n in HAYVAN]
+    koy = [tr([f'<span class="k" style="background-position:-{n * 48}px 0"></span>{a[i]}', y[i], liste(s), liste(b), f'{MEVSIM[d[0]][i]} {d[1]}', h[i]]) for n, (a, y, s, b, d, h) in enumerate(KOYLU)]
+    yem = [tr([es(k), mal(m), altin(s), n[i]]) for k, m, s, n in YEMEK]; mad = [tr([es(k), altin(s), n[i], T(f'{dk} dakika', f'{dk} minutes')]) for k, s, dk, n in MADEN]; alet = [tr([a[i], altin(f), mal(m), v]) for a, f, m, v in ALET]
+    B = [
+     ('baslangic', T('Başlangıç', 'Getting started'), T(
+      '''<ul><li>Toprağa dokun ve ek. Bir daha dokun, sula. Ekin büyüyünce dokunup topla. Parmağını kaydırırsan hepsini birden yaparsın.</li><li>Ekinler kurumaz, geç kalmak diye bir şey yok.</li><li>Bir oyun günü 10 dakika sürer. Her mevsim 7 gündür.</li><li>6 tarla karesiyle başlarsın, ana tarla 20 kareye kadar büyür. Yeni karenin fiyatı 25 altından başlayıp 950 altına çıkar.</li><li>Görevin sol üstte yazar. Üstüne dokunursan seni oraya götürür.</li><li>Oyun kendi kendine kaydeder.</li></ul>''',
+      '''<ul><li>Tap the soil to plant, tap again to water, and tap once more to harvest. Swipe to do several at once.</li><li>Crops never wither, so there is no such thing as being late.</li><li>One in-game day lasts 10 minutes. Each season is 7 days long.</li><li>You start with 6 field tiles and the main field grows to 20. A new tile costs 25 coins at first and 950 at the end.</li><li>Your current quest is at the top left. Tap it and it takes you there.</li><li>The game saves on its own.</li></ul>''')),
+     ('ekinler', T('Ekinler', 'Crops'), T('<p>Bir ekini yalnız kendi mevsiminde ekebilirsin. Yusuf’un serasında her mevsim her şey yetişir. Fazla ürünü kompost varilinde gübreye çevirirsen sonraki ekinler daha çabuk büyür.</p>', '<p>Outdoors, you can only plant a crop in its own season. In Yusuf’s Greenhouse everything grows all year. Turn spare produce into fertilizer in the compost barrel and the next crops grow faster.</p>')
+      + f'<div class="sec"><button type="button" data-m="" aria-pressed="true">{T("Hepsi", "All")}</button>' + ''.join(f'<button type="button" data-m="{n}" aria-pressed="false">{m[i]}</button>' for n, m in enumerate(MEVSIM)) + '</div>' + tablo(T(['Ekin', 'Tohum', 'Satış', 'Büyüme', 'Mevsim', 'Tohumu açma'], ['Crop', 'Seed', 'Sells for', 'Growth', 'Season', 'Unlock']), ekin)),
+     ('satis', T('Satış', 'Selling'), T('<p>Pazarda aynı üründen çok satarsan o gün fiyatı önce %60’a, sonra %30’a düşer. Ertesi sabah düzelir. Her şeyi bir günde satmak yerine ürünleri çeşitlendir.</p><p>Fiyatı 15 altının altındaki ürünlerden 20, 50 altının altındakilerden 12, daha pahalılardan 8 tane tam fiyata gider. Köylülerin siparişleri bu düşüşten etkilenmez.</p>', '<p>Sell too much of one item and its price drops to 60%, then 30%, for the rest of that day. It recovers the next morning, so mix what you sell.</p><p>The first 20 of anything under 15 coins sell at full price, 12 of anything under 50, and 8 of anything above that. Villager orders are not affected.</p>')),
+     ('hayvanlar', T('Hayvanlar', 'Animals'), T('<p>Sevilen tavuk erken yumurtlar, o yüzden hayvanlarını okşamayı unutma. Zeynep’i 800 altına işe alırsan ürünleri senin yerine toplar, 1100 altına Elif de katılır.</p>', '<p>A chicken that gets petted lays sooner, so don’t skip the cuddles. Hire Zeynep for 800 coins to collect for you, and Elif for another 1100.</p>') + tablo(T(['Hayvan', 'Ürün', 'İlk fiyat', 'Ne sıklıkta', 'Bir ağılda en çok'], ['Animal', 'Gives', 'First price', 'How often', 'Per pen']), hay)),
+     ('koyluler', T('Köylüler', 'Villagers'), T('<p>Her köylüye günde bir hediye verebilirsin. En sevdiği şey 14, beğendiği 8, başka bir hediye 3 puan kazandırır. Doğum gününde puan ikiye katlanır. 20 puan bir kalp eder. Beş kalpte köylü sana bir hediye verir.</p>', '<p>You can give each villager one gift a day. A loved gift is worth 14 points, a liked one 8, anything else 3, and birthdays double it. Every 20 points is one heart. At five hearts, they give you something back.</p>') + tablo(T(['Köylü', 'Nerede', 'En sevdiği', 'Beğendiği', 'Doğum günü', 'Beş kalpte'], ['Villager', 'Where', 'Loves', 'Likes', 'Birthday', 'At five hearts']), koy)),
+     ('yemekler', T('Yemekler', 'Cooking'), T('<p>Yemekler Gül Nine’nin ocağında pişer. Pişirdiğini satabilir ya da hediye edebilirsin. Bütün köylüler ev yemeğini beğenir.</p>', '<p>Food is cooked on Granny Rose’s stove. Sell it or give it away: every villager likes a home-cooked meal.</p>') + tablo(T(['Yemek', 'Malzeme', 'Satış', 'Nasıl açılır'], ['Dish', 'Ingredients', 'Sells for', 'Unlock']), yem)),
+     ('maden', T('Maden ve aletler', 'Mining and tools'), T('<p>Mağaradaki gizli kayayı kırınca Alt Maden’e inen merdiven çıkar. Kırılan maden bir süre sonra yeniden çıkar. Jölelere çarparsan bir kalbin gider, beklersen dolar. Kalplerin biterse İdris seni dışarı taşır, bir şey kaybetmezsin.</p>', '<p>Break the hidden rock in the Cave to find the ladder down to the Deep Mine. Ore grows back after a while. Bumping into a slime costs a heart, and hearts refill over time. If you run out, Idris carries you outside and you lose nothing.</p>') + tablo(T(['Maden', 'Satış', 'Gereken kazma', 'Yeniden çıkma'], ['Ore', 'Sells for', 'Pickaxe needed', 'Grows back in']), mad)
+      + '<p style="margin-top:34px">' + T('Rüstem Usta kazmanı ve baltanı ayrı ayrı güçlendirir. Fiyatlar tek alet içindir. Tahta aletle iş 6 vuruş sürer.', 'Master Rustem upgrades your pickaxe and axe separately, and prices are per tool. With a wooden tool, a job takes 6 hits.') + '</p>' + tablo(T(['Alet', 'Fiyat', 'Malzeme', 'Kaç vuruş'], ['Tool', 'Price', 'Materials', 'Hits']), alet)),
+     ('yerler', T('Yerler', 'Places'), '<dl>' + ''.join(f'<dt>{a[i]}</dt><dd>{b[i]}</dd>' for a, b in YER) + '</dl>'),
+     ('hikaye', T('Hikâye', 'Story'), T('<p>Hikâye 16 bölüm. Köy meydanındaki pembe çınar soluyor, nedenini köylülerle birlikte bulacaksın.</p>', '<p>The story has 16 chapters. The pink sycamore in the square is fading, and you and the villagers find out why.</p>') + f'<br><details><summary>{T("Bölüm adlarını göster (ipucu verebilir)", "Show chapter names (may hint at the story)")}</summary><ol>{"".join(f"<li>{b[i]}</li>" for b in BOLUM)}</ol></details>'),
+     ('oyun-evi', T('Oyun Evi', 'Game House'), T('<p>Demirci Yolu’ndaki Oyun Evi’nde kart, peluş vinci, dart, jöle atarisi, balık atarisi, langırt ve tavla var. Köy Parkı’nda basket ve penaltı oynanır. Her oyunun günde bir ödülü olur.</p>', '<p>The Game House on Blacksmith Road has cards, a plush claw machine, darts, a slime arcade, a fishing arcade, foosball and backgammon. Basketball and penalty kicks are in the Village Park. Each game gives one prize a day.</p>')),
+    ]
+    return sayfa(l, 'wiki.html', 'Oldrose Town Wiki', T('Oldrose Town wiki: ekinler, köylülerin sevdiği hediyeler, doğum günleri, yemekler, madenler ve yerler.', 'Oldrose Town wiki: crops, favorite gifts, birthdays, recipes, ores and places.'), 'oldrose-ada.webp', f'''<div class="kapak"><h1>Oldrose Town Wiki</h1><p class="soft">{T('Oyunun 215 numaralı paketine göre, 25 Aralık 2026. App Store sürümünde bazı değerler farklı olabilir.', 'Based on game package 215, December 25, 2026. Some values may differ in the App Store version.')}</p>
+<div class="sira"><input class="ara" type="search" placeholder="{T('Ara: çilek, Gül Nine, elmas', 'Search: strawberry, Granny Rose')}" aria-label="{T('Wiki’de ara', 'Search the wiki')}"></div></div>
+<div class="wiki"><aside>{''.join(f'<a href="#{a}">{b}</a>' for a, b, _ in B)}</aside><article>{''.join(f'<section id="{a}"><h2>{b}</h2>{c}</section>' for a, b, c in B)}<p class="yok" hidden>{T('Bununla eşleşen bir şey yok. Daha kısa bir kelime dene.', 'Nothing matches that. Try a shorter word.')}</p></article></div>''', True, O['oldrose-town']['gizlilik'])
+
+def yaz(yol, metin):
+    p = os.path.join(S, yol); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8', newline='\n').write(metin)
+ADLAR = ['index.html'] + [k + '.html' for k in O] + ['wiki.html', 'cv.html']
+for l in ('tr', 'en'):
+    on = 'en/' if l == 'en' else ''
+    for ad, m in zip(ADLAR, [anasayfa(l)] + [oyun(k, l) for k in O] + [wiki(l), cv(l)]): yaz(on + ad, m)
+t = Y['tr']; h = sayfa('tr', 'index.html', '404 | Viscora Games', t['yokp'], 'oldrose-ada.webp', f'<div class="kapak"><h1>{t["yok"]}</h1><p class="soft">{t["yokp"]}</p><div class="sira"><a class="btn" href="index.html">{t["yokb"]}</a><a href="en/index.html" lang="en">Home in English</a></div></div>')
+yaz('404.html', re.sub(r'<link rel="(canonical|alternate)"[^>]*>', '', h).replace('<title>', '<base href="/"><meta name="robots" content="noindex"><title>'))
+yaz('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}/{on}{a.replace("index.html", "")}</loc></url>' for on in ('', 'en/') for a in ADLAR) + '</urlset>\n')
+print('Tamam:', 2 * len(ADLAR), 'sayfa')
