@@ -7,6 +7,7 @@ SITE = 'https://viscoragame.com'
 INSTA, TIKTOK, YOUTUBE = 'https://www.instagram.com/viscora_games/', 'https://www.tiktok.com/@viscora_games', 'https://www.youtube.com/@viscora_games'
 GITHUB, PLAY_DEV = 'https://github.com/Viscora-Game', 'https://play.google.com/store/apps/dev?id=5656382228588702142'
 APPLE_DEV = 'https://apps.apple.com/us/developer/hamza-eren-karkin/id6839130891'
+TEST_GRUP, TEST_KAYIT, TEST_INDIR = 'https://groups.google.com/g/oldrose-town-test', 'https://play.google.com/apps/testing/com.oldrosetown.game', 'https://play.google.com/store/apps/details?id=com.oldrosetown.game'  # Android kapali testi
 LINKEDIN = 'https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/'
 MAIL = 'viscoragames@gmail.com'  # studyo adresi, CV sayfasinda da bu gorunur
 
@@ -275,6 +276,20 @@ def oyun(k, l):
 <section><h2>{t['teknik']}</h2><dl>{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in x['tek'])}</dl></section>{emek}
 <dialog aria-label="{t['kareler']}"><img alt=""><div><button type="button">{t['once']}</button><button type="button">{t['sonra']}</button><button type="button">{t['kapat']}</button></div></dialog>''', True, d['gizlilik'], tema, ust, 's-' + tema if tema else 'deniz', oyun_ld(k, l))
 
+def oyna(l):  # Instagram biyografisindeki tek baglanti: viscoragame.com/oyna  (MAGAZA'da play dolunca adimlar kalkar, tek dugme olur)
+    d, m, t = O['oldrose-town'], MAGAZA['oldrose-town'], Y[l]; kok = '../' if l == 'en' else ''; T = lambda a, b: b if l == 'en' else a
+    adim = lambda url, ad, not_: f'<li><div><a class="btn" href="{url}">{ad}</a><p>{not_}</p></div></li>'
+    ios = f'''<section class="pi"><h2>iPhone {T('ve', 'and')} iPad</h2><a class="btn" href="{m['ios']}">{T('App Store’dan indir', 'Download on the App Store')}</a>
+<p>{T('Ücretsiz. Avrupa Birliği ülkelerinde henüz yok.', 'Free. Not available in European Union countries yet.')}</p></section>'''
+    if m['play']: andr = f'<section class="pa"><h2>Android</h2><a class="btn" href="{m["play"]}">{T("Google Play’den indir", "Get it on Google Play")}</a><p>{T("Ücretsiz.", "Free.")}</p></section>'
+    else: andr = f'''<section class="pa"><h2>Android</h2><p>{T('Oyun Android’de test aşamasında. Üç adımda sen de katılabilirsin, ücretsiz.', 'The Android version is in testing. Join in three steps, for free.')}</p><ol class="adim">
+{adim(TEST_GRUP, T('Test grubuna katıl', 'Join the test group'), T('Google hesabınla gir. E-posta adresini diğer üyeler görmez.', 'Sign in with your Google account. Other members can’t see your email address.'))}
+{adim(TEST_KAYIT, T('Teste kaydol', 'Sign up for the test'), T('Aynı Google hesabıyla aç ve katılmayı onayla.', 'Open it with the same Google account and confirm.'))}
+{adim(TEST_INDIR, T('Oyunu indir', 'Download the game'), T('Google Play oyunu bulamazsa birkaç dakika sonra yeniden dene.', 'If Google Play can’t find the game, try again in a few minutes.'))}
+</ol><p>{T('Google girişinde takılırsan bu sayfayı Chrome’da aç:', 'Stuck at the Google sign-in? Open this page in Chrome:')} <b>viscoragame.com/{'en/' if l == 'en' else ''}oyna</b></p></section>'''
+    ust = f'''<div class="giris indir">{img(kok, d['logo'], '', LOGO)}<h1>{T('Oldrose Town’u indir', 'Get Oldrose Town')}</h1>{ios}{andr}</div>'''
+    return sayfa(l, 'oyna.html', T('Oldrose Town’u indir', 'Get Oldrose Town') + ' | Viscora Games', d[l]['ozet'], 'paylas-oldrose-town.jpg', f'''<section><p class="studyo">{d[l]['ozet']}</p></section><section>{video('oldrose-town', l)}<div class="sira"><a href="oldrose-town.html">{t['incele']}</a></div></section>''', True, d['gizlilik'], ust=ust)
+
 def cv(l):
     c, t = CV[l], Y[l]; kok = '../' if l == 'en' else ''
     dl = lambda b, v, ek='': f'<section class="cvs"{ek}><h2>{b}</h2><dl>{"".join(f"<dt>{a}</dt><dd>{x}</dd>" for a, x in v)}</dl></section>'
@@ -346,10 +361,10 @@ def wiki(l):
 
 def yaz(yol, metin):
     p = os.path.join(S, yol); os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8', newline='\n').write(metin)
-ADLAR = ['index.html'] + [k + '.html' for k in O] + ['wiki.html', 'cv.html', 'press.html']
+ADLAR = ['index.html'] + [k + '.html' for k in O] + ['wiki.html', 'cv.html', 'press.html', 'oyna.html']
 for l in ('tr', 'en'):
     on = 'en/' if l == 'en' else ''
-    for ad, m in zip(ADLAR, [anasayfa(l)] + [oyun(k, l) for k in O] + [wiki(l), cv(l), basin(l)]): yaz(on + ad, m)
+    for ad, m in zip(ADLAR, [anasayfa(l)] + [oyun(k, l) for k in O] + [wiki(l), cv(l), basin(l), oyna(l)]): yaz(on + ad, m)
 t = Y['tr']; h = sayfa('tr', 'index.html', '404 | Viscora Games', t['yokp'], 'paylas-viscora.jpg', f'<div class="kapak"><h1>{t["yok"]}</h1><p class="soft">{t["yokp"]}</p><div class="sira"><a class="btn" href="index.html">{t["yokb"]}</a><a href="en/index.html" lang="en">Home in English</a></div></div>')
 yaz('404.html', re.sub(r'<link rel="(canonical|alternate)"[^>]*>', '', h).replace('<title>', '<base href="/"><meta name="robots" content="noindex"><title>'))
 yaz('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}/{on}{a.replace("index.html", "")}</loc></url>' for on in ('', 'en/') for a in ADLAR) + '</urlset>\n')

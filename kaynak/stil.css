@@ -50,6 +50,9 @@ button.btn{border:0;font:650 18px S,system-ui,sans-serif;cursor:pointer}
 .giris h1{margin-bottom:14px}.sahne:not(.deniz) h1{font-size:clamp(42px,6vw,76px)}.sahne .giris>p{font-size:19px}
 .giris .logo{width:270px;background:none;margin:0 0 20px -8px;image-rendering:auto}
 .deniz .btn{background:#fff;color:#8f2347}.deniz .btn:hover{background:#ffe1ea;color:#8f2347}
+.indir section{margin-top:30px}.indir h1{font-size:clamp(32px,3.6vw,46px);margin-bottom:0}.indir h2{font-size:22px;margin-bottom:12px}.indir section p{margin-top:10px;font-size:17px;max-width:44ch}
+.android .indir .pa{order:1}.android .indir .pi{order:2}
+.adim{list-style:none;counter-reset:a;margin-top:20px}.adim li{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:12px;margin-bottom:20px}.adim li::before{content:counter(a);font-size:24px;font-weight:750;line-height:52px}
 .kedi{width:60px;background:none;image-rendering:pixelated;margin-bottom:14px}
 .oyunlar{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 36px}
 .oyunlar a{text-decoration:none}
@@ -111,6 +114,7 @@ summary{cursor:pointer;font-weight:650}
 details ol{margin:14px 0 0 24px;columns:2;gap:40px}
 [hidden]{display:none!important}
 @media(min-width:861px) and (max-width:1240px){.deniz{background-size:auto 70%}.giris{max-width:460px}}
+@media(min-width:861px){.deniz .indir{display:grid;grid-template-columns:auto 1fr;justify-content:start;gap:0 clamp(56px,9vw,130px);max-width:none;min-height:0;padding-bottom:max(330px,30vw)}.indir .logo,.indir h1{grid-column:1/-1}.indir>.logo{margin-bottom:12px}.deniz:has(.indir){background-size:max(100%,1200px) auto;background-position:50% 100%}}
 @media(max-width:860px){
  body{font-size:17px}header{padding:18px 0}nav{gap:20px}
  .giris{min-height:0;justify-content:flex-start;padding:14px 0 330px}.giris .logo{width:210px}.deniz{background-size:auto 640px;background-position:84% 100%}
