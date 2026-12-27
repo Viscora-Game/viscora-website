@@ -8,6 +8,7 @@ INSTA, TIKTOK, YOUTUBE = 'https://www.instagram.com/viscora_games/', 'https://ww
 GITHUB, PLAY_DEV = 'https://github.com/Viscora-Game', 'https://play.google.com/store/apps/dev?id=5656382228588702142'
 APPLE_DEV = 'https://apps.apple.com/us/developer/hamza-eren-karkin/id6839130891'
 TEST_GRUP, TEST_KAYIT, TEST_INDIR = 'https://groups.google.com/g/oldrose-town-test', 'https://play.google.com/apps/testing/com.oldrosetown.game', 'https://play.google.com/store/apps/details?id=com.oldrosetown.game'  # Android kapali testi
+TEST_HEDIYE = os.environ.get('HEDIYE') == '1'  # ilk 50 test oyuncusuna bisiklet: hediyeli surum Android'de yayinlaninca True yap, 50 olunca False
 LINKEDIN = 'https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/'
 MAIL = 'viscoragames@gmail.com'  # studyo adresi, CV sayfasinda da bu gorunur
 
@@ -40,7 +41,7 @@ CV = dict(ad='Hamza Eren Karkın',
 O = {
 'oldrose-town': dict(ad='Oldrose Town', logo='oldrose-logo.webp', arka='oldrose-ada.webp', yt=dict(tr='55dumhNYt6M', en='55dumhNYt6M'), afis='oldrose-meydan.webp',
   kareler=['oldrose-kis-meydan','oldrose-gece-fkoy','oldrose-guz-ciftlik','oldrose-sehir','oldrose-hasat','oldrose-ahir'], gizlilik='https://viscora-game.github.io/OldRose-Town---Cozy-2D-/gizlilik.html',
-  tr=dict(durum="App Store'da yayında, Google Play'de yakında", ozet='Solan pembe çınarın sırrını çöz, çiftliğini kur, köylülerle dost ol. Rahat tempolu, piksel bir çiftlik ve hikâye oyunu.',
+  tr=dict(durum="App Store'da yayında, Android'de test aşamasında", ozet='Solan pembe çınarın sırrını çöz, çiftliğini kur, köylülerle dost ol. Rahat tempolu, piksel bir çiftlik ve hikâye oyunu.',
     alt=['Kışın köy meydanı','Gece Martı Köyü','Sonbaharda çiftlik','Şehir ve pembe otobüs','Ekin tarlası ve gölet','Hayvan çiftliği: inekler ve tavuklar'],
     oz=[('Ek, sula, topla','Havuçtan karpuza 17 ürün yetiştir, hayvanlarını büyüt, çiftliğini ve evini dilediğin gibi döşe.'),
         ('Köyün hikâyesi','Gül Nine, Rüstem Usta, Selma Kaptan ve diğerleri. Her birinin kendi derdi, kendi hikâyesi var.'),
@@ -49,7 +50,7 @@ O = {
         ('Oyun Evi','Yorulunca langırt, tavla, dart ya da atari oyna.'),
         ('Acele yok','İnternetsiz oynanır. Kaybetmek de yok, geri sayım da.')],
     tek=[('Tür','Çiftlik, hikâye'),('Platform','iPhone (iOS 16 ve üstü). Android yakında.'),('Fiyat','Ücretsiz, reklam içerir'),('Motor','Hazır motor kullanılmadı. HTML5 Canvas üstüne JavaScript ile yazıldı, telefona Capacitor ile paketlendi.'),('Görünüm','2D piksel çizim, oyuna özel 7 piksellik yazı tipi'),('Diller','Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca'),('Bağlantı','İnternetsiz oynanır')]),
-  en=dict(durum='Out on the App Store, coming to Google Play', ozet='Find out why the pink sycamore is fading, build your farm and befriend the villagers. An easygoing pixel farming and story game.',
+  en=dict(durum='Out on the App Store, in testing on Android', ozet='Find out why the pink sycamore is fading, build your farm and befriend the villagers. An easygoing pixel farming and story game.',
     alt=['The village square in winter','Gull Village at night','The farm in autumn','The city and the pink bus','The crop field and pond','The Animal Barn with cows and chickens'],
     oz=[('Plant, water, harvest','Grow 17 crops from carrots to watermelons, raise animals, and furnish your farm and home your way.'),
         ('A village of stories','Granny Rose, Captain Selma and the rest each have their own worries and their own story.'),
@@ -187,10 +188,10 @@ PROJE = [(('Okul bahçesi','School garden'),('Martı Köyü','Gull Village'),120
 
 SIRA = list(O)
 Y = {
-'tr': dict(oyunlar='Oyunlar', iletisim='İletişim', dil='English', incele='Oyunu incele', fragman='Fragmanı izle', oynanis='Oynanışı izle', haber='Çıkınca haber al', yakin="Google Play'de yakında, haber al", studyo='Viscora Games, tek kişilik bağımsız bir oyun stüdyosu. Oyunları Hamza Eren Karkın tasarlıyor ve çoğunlukla hazır motor kullanmadan, sıfırdan kodluyor.', ben='Geliştiriciyi tanı', basin='Basın kiti', oldrose='Oldrose Town’dan görüntüler', pdf='CV’yi indir (PDF)', play="Google Play'den indir", ios="App Store'dan indir",
+'tr': dict(oyunlar='Oyunlar', iletisim='İletişim', dil='English', incele='Oyunu incele', fragman='Fragmanı izle', oynanis='Oynanışı izle', haber='Çıkınca haber al', yakin="Android testine katıl", studyo='Viscora Games, tek kişilik bağımsız bir oyun stüdyosu. Oyunları Hamza Eren Karkın tasarlıyor ve çoğunlukla hazır motor kullanmadan, sıfırdan kodluyor.', ben='Geliştiriciyi tanı', basin='Basın kiti', oldrose='Oldrose Town’dan görüntüler', pdf='CV’yi indir (PDF)', play="Google Play'den indir", ios="App Store'dan indir",
   baslik='Viscora Games | Oldrose Town ve bağımsız mobil oyunlar', acik='Hamza Eren Karkın’ın tek kişilik oyun stüdyosu Viscora Games. Oldrose Town, Maze of Fear 3D, Hata 404 ve Crown of Ash burada.', h1='Solan pembe çınarın sırrını çöz, çiftliğini kur.', diger='Diğer oyunlar', sonp='Bir hata bulduysan ya da aklında bir fikir varsa yaz.',
   neler='Oyunda neler var', kareler='Ekran görüntüleri', teknik='Nasıl yapıldı', emek='Emeği geçenler', gizlilik='Gizlilik politikası', kapat='Kapat', once='Önceki', sonra='Sonraki', buyut='Büyüt', deneyim='Deneyim', egitim='Eğitim', beceri='Beceriler', dilr='Yabancı dil', yok='Bu sayfa labirentte kaybolmuş', yokp='Aradığın adres yok ya da taşındı.', yokb='Ana sayfaya dön'),
-'en': dict(oyunlar='Games', iletisim='Contact', dil='Türkçe', incele='See the game', fragman='Watch the trailer', oynanis='Watch gameplay', haber='Tell me when it’s out', yakin='Coming to Google Play. Tell me when', studyo='Viscora Games is a one-person independent studio. Hamza Eren Karkın designs the games and codes them from scratch, mostly without an off-the-shelf engine.', ben='Meet the developer', basin='Press kit', oldrose='A look at Oldrose Town', pdf='Download CV (PDF)', play='Get it on Google Play', ios='Download on the App Store',
+'en': dict(oyunlar='Games', iletisim='Contact', dil='Türkçe', incele='See the game', fragman='Watch the trailer', oynanis='Watch gameplay', haber='Tell me when it’s out', yakin='Join the Android test', studyo='Viscora Games is a one-person independent studio. Hamza Eren Karkın designs the games and codes them from scratch, mostly without an off-the-shelf engine.', ben='Meet the developer', basin='Press kit', oldrose='A look at Oldrose Town', pdf='Download CV (PDF)', play='Get it on Google Play', ios='Download on the App Store',
   baslik='Viscora Games | Oldrose Town and other indie mobile games', acik='Viscora Games is the one-person studio of Hamza Eren Karkın, maker of Oldrose Town, Maze of Fear 3D, Hata 404 and Crown of Ash.', h1='Find out why the pink sycamore is fading, and build your farm.', diger='Other games', sonp='Found a bug or have an idea? Write to us.',
   neler='What’s in the game', kareler='Screenshots', teknik='How it’s made', emek='Credits', gizlilik='Privacy policy', kapat='Close', once='Previous', sonra='Next', buyut='Enlarge', deneyim='Experience', egitim='Education', beceri='Skills', dilr='Languages')}
 e = html.escape
@@ -243,7 +244,7 @@ def dugme(k, l):
     m, t = MAGAZA[k], Y[l]; b = ''
     if m['ios']: b += f'<a class="btn{"" if m["play"] else " ios"}" href="{m["ios"]}">{t["ios"]}</a>'
     if m['play']: b += f'<a class="btn" href="{m["play"]}">{t["play"]}</a>'
-    elif m['ios']: b += f'<a class="btn and" href="{INSTA}">{t["yakin"]}</a>'  # yalniz Android'de gorunur
+    elif m['ios']: b += f'<a class="btn and" href="oyna.html#android">{t["yakin"]}</a>'  # her cihazda gorunur; test adimlarina gider
     return b or f'<a class="btn" href="{INSTA}">{t["haber"]}</a>'
 
 def anasayfa(l):
@@ -282,12 +283,18 @@ def oyna(l):  # Instagram biyografisindeki tek baglanti: viscoragame.com/oyna  (
     ios = f'''<section class="pi"><h2>iPhone {T('ve', 'and')} iPad</h2><a class="btn" href="{m['ios']}">{T('App Store’dan indir', 'Download on the App Store')}</a>
 <p>{T('Ücretsiz. Avrupa Birliği ülkelerinde henüz yok.', 'Free. Not available in European Union countries yet.')}</p></section>'''
     if m['play']: andr = f'<section class="pa"><h2>Android</h2><a class="btn" href="{m["play"]}">{T("Google Play’den indir", "Get it on Google Play")}</a><p>{T("Ücretsiz.", "Free.")}</p></section>'
-    else: andr = f'''<section class="pa"><h2>Android</h2><p>{T('Oyun Android’de test aşamasında. Üç adımda sen de katılabilirsin, ücretsiz.', 'The Android version is in testing. Join in three steps, for free.')}</p><ol class="adim">
-{adim(TEST_GRUP, T('Test grubuna katıl', 'Join the test group'), T('Google hesabınla gir. E-posta adresini diğer üyeler görmez.', 'Sign in with your Google account. Other members can’t see your email address.'))}
-{adim(TEST_KAYIT, T('Teste kaydol', 'Sign up for the test'), T('Aynı Google hesabıyla aç ve katılmayı onayla.', 'Open it with the same Google account and confirm.'))}
+    else:
+        yol = f"viscoragame.com/{'en/' if l == 'en' else ''}oyna"; chrome = f'intent://{yol}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2F{yol.replace("/", "%2F")}%3Fadim;end'
+        hediye = f'''<div class="hediye"><img src="{kok}assets/img/hediye-bisiklet.webp" width="256" height="176" alt=""><p><b>{T('İlk 50 test oyuncusuna bisiklet hediye!', 'A free bike for the first 50 testers!')}</b> {T('Oyunun başındaki kısa rehberi bitirince bisikletin çiftliğinde seni bekliyor olacak.', 'Finish the short guide at the start of the game and your bike will be waiting on your farm.')}</p></div>''' if TEST_HEDIYE else ''
+        andr = f'''<section class="pa" id="android"><h2>Android</h2>{hediye}<p>{T('Oyun Android’de test aşamasında. Üç kısa adımda sen de katıl, ücretsiz.', 'The Android version is in testing. Join in three short steps, for free.')}</p>
+<div class="chrome"><a class="btn" href="{chrome}">{T('Başla (Chrome’da açılır)', 'Start (opens in Chrome)')}</a><p>{T('Chrome’da Google hesabın büyük ihtimalle zaten açıktır, şifre sormaz.', 'You are most likely already signed in to Google in Chrome, so no password needed.')}</p><p>{T('Açılmazsa Chrome’a şunu yaz:', 'If it does not open, type this in Chrome:')} <b>{yol}</b></p></div>
+<ol class="adim">
+{adim(TEST_GRUP, T('Test grubuna katıl', 'Join the test group'), T('Açılan sayfada “Gruba katıl”a bas, sonra buraya dön. E-posta adresini diğer üyeler görmez.', 'Tap “Join group” on the page that opens, then come back here. Other members can’t see your email address.'))}
+{adim(TEST_KAYIT, T('Test kullanıcısı ol', 'Become a tester'), T('Aynı Google hesabıyla açılan sayfada test kullanıcısı olmayı onayla, sonra buraya dön.', 'Using the same Google account, confirm that you want to be a tester, then come back here.'))}
 {adim(TEST_INDIR, T('Oyunu indir', 'Download the game'), T('Google Play oyunu bulamazsa birkaç dakika sonra yeniden dene.', 'If Google Play can’t find the game, try again in a few minutes.'))}
-</ol><p>{T('Google girişinde takılırsan bu sayfayı Chrome’da aç:', 'Stuck at the Google sign-in? Open this page in Chrome:')} <b>viscoragame.com/{'en/' if l == 'en' else ''}oyna</b></p></section>'''
-    ust = f'''<div class="giris indir">{img(kok, d['logo'], '', LOGO)}<h1>{T('Oldrose Town’u indir', 'Get Oldrose Town')}</h1>{ios}{andr}</div>'''
+</ol><p class="son" hidden>{T('Tamamdır, iyi oyunlar! Testten çıkma ve arada uğra: oyunun herkese açılmasına yardım ediyorsun.', 'All set, have fun! Please stay in the test and drop by now and then: you are helping the game open to everyone.')}</p></section>
+<script>(()=>{{const u=navigator.userAgent,p=document.querySelector(".pa");if(!/Android/i.test(u))return;if(/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|; wv\\)/i.test(u)&&!/[?&]adim/.test(location.search)){{p.classList.add("uyg");return}}const L=[...p.querySelectorAll(".adim li")];let n=0;try{{n=+localStorage.adim||0}}catch{{}}const c=()=>{{p.classList.add("tek");L.forEach((l,i)=>l.className=i<n?"bitti":i===n?"simdi":"sonra");p.querySelector(".son").hidden=n<3}};L.forEach((l,i)=>l.querySelector("a").addEventListener("click",()=>setTimeout(()=>{{n=Math.max(n,i+1);try{{localStorage.adim=n}}catch{{}}c()}},700)));c()}})()</script>'''
+    ust = f'''<div class="giris indir">{img(kok, d['logo'], '', LOGO)}<h1>{T('Oldrose Town’u indir', 'Get Oldrose Town')}</h1>{'' if m['play'] else f'<a class="ios asagi" href="#android">{T("Android telefonun mu var? Adımlar burada", "Have an Android phone? See the steps")}</a>'}{ios}{andr}</div>'''
     return sayfa(l, 'oyna.html', T('Oldrose Town’u indir', 'Get Oldrose Town') + ' | Viscora Games', d[l]['ozet'], 'paylas-oldrose-town.jpg', f'''<section><p class="studyo">{d[l]['ozet']}</p></section><section>{video('oldrose-town', l)}<div class="sira"><a href="oldrose-town.html">{t['incele']}</a></div></section>''', True, d['gizlilik'], ust=ust)
 
 def cv(l):
