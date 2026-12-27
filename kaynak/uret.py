@@ -8,7 +8,7 @@ INSTA, TIKTOK, YOUTUBE = 'https://www.instagram.com/viscora_games/', 'https://ww
 GITHUB, PLAY_DEV = 'https://github.com/Viscora-Game', 'https://play.google.com/store/apps/dev?id=5656382228588702142'
 APPLE_DEV = 'https://apps.apple.com/us/developer/hamza-eren-karkin/id6839130891'
 TEST_GRUP, TEST_KAYIT, TEST_INDIR = 'https://groups.google.com/g/oldrose-town-test', 'https://play.google.com/apps/testing/com.oldrosetown.game', 'https://play.google.com/store/apps/details?id=com.oldrosetown.game'  # Android kapali testi
-TEST_HEDIYE = os.environ.get('HEDIYE') == '1'  # ilk 50 test oyuncusuna bisiklet: hediyeli surum Android'de yayinlaninca True yap, 50 olunca False
+TEST_HEDIYE = True  # ilk 50 test oyuncusuna bisiklet: hediyeli surum Android'de yayinlaninca True yap, 50 olunca False
 LINKEDIN = 'https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/'
 MAIL = 'viscoragames@gmail.com'  # studyo adresi, CV sayfasinda da bu gorunur
 
