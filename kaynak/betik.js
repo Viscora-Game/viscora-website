@@ -19,3 +19,16 @@ if(A){const kucuk=s=>s.toLocaleLowerCase(document.documentElement.lang),S=[...do
 // Sigmayan tabloda saga dogru devam ettigini goster
 const TB=[...document.querySelectorAll('.tablo')];
 if(TB.length){const b=()=>TB.forEach(t=>{const s=t.scrollWidth-t.clientWidth>4;t.previousElementSibling.hidden=!s;t.classList.toggle('var',s&&t.scrollLeft<t.scrollWidth-t.clientWidth-8)});TB.forEach(t=>t.addEventListener('scroll',b,{passive:true}));addEventListener('resize',b);b()}
+
+// Ana sayfa: konusan kasabalilar
+const YL=document.querySelector('.yolic');
+if(YL){const B=YL.querySelector('.balon'),K=[...YL.querySelectorAll('button')];
+ const sec=k=>{K.forEach(x=>x.setAttribute('aria-pressed',x===k));B.children[0].textContent=k.dataset.ad;B.children[1].textContent=k.dataset.soz;
+  const m=k.offsetLeft+k.offsetWidth/2,V=YL.parentNode,x=Math.max(V.scrollLeft+12,Math.min(V.scrollLeft+V.clientWidth-B.offsetWidth-12,m-B.offsetWidth/2));B.style.left=x+'px';B.style.top='auto';B.style.bottom=YL.clientHeight-k.offsetTop+8+'px';B.style.setProperty('--k',m-x+'px')};
+ K.forEach(k=>k.onclick=()=>sec(k));sec(K[0]);addEventListener('resize',()=>sec(K.find(k=>k.getAttribute('aria-pressed')==='true')))}
+// Dogdugun ay
+const SN=document.querySelector('.sonuc');
+if(SN){const [R,P,G]=SN.children,A=[...document.querySelectorAll('.aylar button')],yaz=G.textContent;let m='';
+ A.forEach(b=>b.onclick=()=>{A.forEach(x=>x.setAttribute('aria-pressed',x===b));const d=k=>k.replace('{ay}',b.textContent).replace('{is}',b.dataset.is);
+  P.textContent=d(SN.dataset.kalip);m=d(SN.dataset.paylas);R.className=b.dataset.r?'iki':'';R.style.backgroundPosition=-128*b.dataset.n+'px 0';SN.classList.remove('acik');void SN.offsetWidth;SN.classList.add('acik');G.hidden=false;G.textContent=yaz});
+ G.onclick=async()=>{const u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({text:m,url:u});else{await navigator.clipboard.writeText(m+' '+u);G.textContent=G.dataset.tamam}}catch{}}}

@@ -9,12 +9,13 @@ GITHUB, PLAY_DEV = 'https://github.com/Viscora-Game', 'https://play.google.com/s
 APPLE_DEV = 'https://apps.apple.com/us/developer/hamza-eren-karkin/id6839130891'
 TEST_GRUP, TEST_KAYIT, TEST_INDIR = 'https://groups.google.com/g/oldrose-town-test', 'https://play.google.com/apps/testing/com.oldrosetown.game', 'https://play.google.com/store/apps/details?id=com.oldrosetown.game'  # Android kapali testi
 TEST_HEDIYE = True  # ilk 50 test oyuncusuna bisiklet: hediyeli surum Android'de yayinlaninca True yap, 50 olunca False
+PLAY_ACIK = True  # Oldrose 29.12.2026'da Google Play'de herkese acildi
 LINKEDIN = 'https://www.linkedin.com/in/hamza-kark%C4%B1n-286062334/'
 MAIL = 'viscoragames@gmail.com'  # studyo adresi, CV sayfasinda da bu gorunur
 
 # Magaza baglantilari. Bos olan dugme gorunmez.
 MAGAZA = {
-  'oldrose-town': dict(ios='https://apps.apple.com/app/oldrose-town/id6846882710', play=''),
+  'oldrose-town': dict(ios='https://apps.apple.com/app/oldrose-town/id6846882710', play=TEST_INDIR if PLAY_ACIK else ''),
   'maze-of-fear': dict(ios='', play='https://play.google.com/store/apps/details?id=com.mazeoffear.game'),
   'hata-404':     dict(ios='', play=''),
   'crown-of-ash': dict(ios='', play=''),
@@ -31,7 +32,7 @@ CV = dict(ad='Hamza Eren Karkın',
     beceri=[('Languages','JavaScript, TypeScript, Python, C#'),('Games','HTML5 Canvas, Three.js, WebGL, Unity'),('Web','React, Vite, Tailwind, FastAPI, MongoDB, Firebase'),('Mobile','Capacitor, App Store and Google Play releases, AdMob'),('Tools','Git, Blender, Photoshop, AI-assisted development')], dil=[('English','B2, certified')]),
   # is: oyun, tr aciklama, en aciklama, teknolojiler
   isler=[
-   ('oldrose-town','Motor kullanmadan yazılmış çiftlik ve hikâye oyunu: 29 mekân, 21 bölümlük hikâye, mevsimler ve ekonomi. 6 dil destekliyor, internetsiz çalışıyor.','A farming and story game written without an engine: 29 places, a 21-chapter story, seasons and an economy. Supports 6 languages and runs offline.','JavaScript, HTML5 Canvas, Capacitor, iOS'),
+   ('oldrose-town','Motor kullanmadan yazılmış çiftlik ve hikâye oyunu: 29 mekân, 21 bölümlük hikâye, mevsimler ve ekonomi. 6 dil destekliyor, internetsiz çalışıyor.','A farming and story game written without an engine: 29 places, a 21-chapter story, seasons and an economy. Supports 6 languages and runs offline.','JavaScript, HTML5 Canvas, Capacitor, iOS' + (', Android' if PLAY_ACIK else '')),
    ('maze-of-fear','Birinci şahıs korku oyunu. Rastgele kurulan labirentler, gerçek zamanlı fener ışığı ve gölge, oyuncuların doğrudan bağlandığı co-op ve mesafeye göre kısılan sesli sohbet.','A first-person horror game with randomly built mazes, real-time flashlight and shadows, peer-to-peer co-op and voice chat that fades with distance.','JavaScript, Three.js, WebGL, WebRTC, Android'),
    ('hata-404','Kule savunması. Her harita bir graf, düşman yolları Dijkstra ile hesaplanıyor. Grafikler kodla çiziliyor, ses efektleri çalışma anında üretiliyor.','Tower defense where every map is a graph and enemy routes come from Dijkstra’s algorithm. Graphics are drawn in code and sound effects are synthesized at runtime.','JavaScript, HTML5 Canvas, WebAudio, Android'),
    ('crown-of-ash','200 bölümlük idle RPG. Oyun kuralları çizimden ayrı yazıldı; otomatik testler savaşları arayüzsüz oynatıp zorluk dengesini ölçüyor.','An idle RPG with 200 stages. The rules are kept separate from the rendering, so automated tests can play the battles without a screen and measure the balance.','JavaScript, HTML5 Canvas, Node.js, Android')],
@@ -41,7 +42,7 @@ CV = dict(ad='Hamza Eren Karkın',
 O = {
 'oldrose-town': dict(ad='Oldrose Town', logo='oldrose-logo.webp', arka='oldrose-ada.webp', yt=dict(tr='55dumhNYt6M', en='55dumhNYt6M'), afis='oldrose-meydan.webp',
   kareler=['oldrose-kis-meydan','oldrose-gece-fkoy','oldrose-guz-ciftlik','oldrose-sehir','oldrose-hasat','oldrose-ahir'], gizlilik='https://viscora-game.github.io/OldRose-Town---Cozy-2D-/gizlilik.html',
-  tr=dict(durum="App Store'da yayında, Android'de test aşamasında", ozet='Solan pembe çınarın sırrını çöz, çiftliğini kur, köylülerle dost ol. Rahat tempolu, piksel bir çiftlik ve hikâye oyunu.',
+  tr=dict(durum="App Store ve Google Play'de yayında" if PLAY_ACIK else "App Store'da yayında, Android'de test aşamasında", ozet='Solan pembe çınarın sırrını çöz, çiftliğini kur, köylülerle dost ol. Rahat tempolu, piksel bir çiftlik ve hikâye oyunu.',
     alt=['Kışın köy meydanı','Gece Martı Köyü','Sonbaharda çiftlik','Şehir ve pembe otobüs','Ekin tarlası ve gölet','Hayvan çiftliği: inekler ve tavuklar'],
     oz=[('Ek, sula, topla','Havuçtan karpuza 17 ürün yetiştir, hayvanlarını büyüt, çiftliğini ve evini dilediğin gibi döşe.'),
         ('Köyün hikâyesi','Gül Nine, Rüstem Usta, Selma Kaptan ve diğerleri. Her birinin kendi derdi, kendi hikâyesi var.'),
@@ -49,8 +50,8 @@ O = {
         ('Dört mevsim','Kar yağınca köy değişir, ekilecek ürünler de değişir. Şenlikleri kaçırma.'),
         ('Oyun Evi','Yorulunca langırt, tavla, dart ya da atari oyna.'),
         ('Acele yok','İnternetsiz oynanır. Kaybetmek de yok, geri sayım da.')],
-    tek=[('Tür','Çiftlik, hikâye'),('Platform','iPhone (iOS 16 ve üstü). Android yakında.'),('Fiyat','Ücretsiz, reklam içerir'),('Motor','Hazır motor kullanılmadı. HTML5 Canvas üstüne JavaScript ile yazıldı, telefona Capacitor ile paketlendi.'),('Görünüm','2D piksel çizim, oyuna özel 7 piksellik yazı tipi'),('Diller','Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca'),('Bağlantı','İnternetsiz oynanır')]),
-  en=dict(durum='Out on the App Store, in testing on Android', ozet='Find out why the pink sycamore is fading, build your farm and befriend the villagers. An easygoing pixel farming and story game.',
+    tek=[('Tür','Çiftlik, hikâye'),('Platform','iPhone (iOS 16 ve üstü), Android (8.0 ve üstü)' if PLAY_ACIK else 'iPhone (iOS 16 ve üstü). Android yakında.'),('Fiyat','Ücretsiz, reklam içerir'),('Motor','Hazır motor kullanılmadı. HTML5 Canvas üstüne JavaScript ile yazıldı, telefona Capacitor ile paketlendi.'),('Görünüm','2D piksel çizim, oyuna özel 7 piksellik yazı tipi'),('Diller','Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca'),('Bağlantı','İnternetsiz oynanır')]),
+  en=dict(durum='Out on the App Store and Google Play' if PLAY_ACIK else 'Out on the App Store, in testing on Android', ozet='Find out why the pink sycamore is fading, build your farm and befriend the villagers. An easygoing pixel farming and story game.',
     alt=['The village square in winter','Gull Village at night','The farm in autumn','The city and the pink bus','The crop field and pond','The Animal Barn with cows and chickens'],
     oz=[('Plant, water, harvest','Grow 17 crops from carrots to watermelons, raise animals, and furnish your farm and home your way.'),
         ('A village of stories','Granny Rose, Captain Selma and the rest each have their own worries and their own story.'),
@@ -58,7 +59,7 @@ O = {
         ('Four seasons','Snow changes the village, and it changes what you can plant. Don’t miss the festivals.'),
         ('The Game House','Take a break with foosball, backgammon, darts or an arcade machine.'),
         ('No rush','It plays offline. You can’t lose, and nothing counts down.')],
-    tek=[('Genre','Farming, story'),('Platforms','iPhone (iOS 16 or later). Android is coming.'),('Price','Free, with ads'),('Engine','No off-the-shelf engine. Written in JavaScript on HTML5 Canvas and packaged for phones with Capacitor.'),('Look','2D pixel art with a custom 7-pixel typeface'),('Languages','Turkish, English, Spanish, Portuguese, German, French'),('Connection','Plays offline')]),
+    tek=[('Genre','Farming, story'),('Platforms','iPhone (iOS 16 or later), Android (8.0 or later)' if PLAY_ACIK else 'iPhone (iOS 16 or later). Android is coming.'),('Price','Free, with ads'),('Engine','No off-the-shelf engine. Written in JavaScript on HTML5 Canvas and packaged for phones with Capacitor.'),('Look','2D pixel art with a custom 7-pixel typeface'),('Languages','Turkish, English, Spanish, Portuguese, German, French'),('Connection','Plays offline')]),
   emek=dict(tr='Görseller: Assets from Bloomseed by <a href="https://cocophany.itch.io/bloomseed">Cocophany</a>. Mağara: Khwangwala. Ekinler: josehzz (CC0).', en='Art: Assets from Bloomseed by <a href="https://cocophany.itch.io/bloomseed">Cocophany</a>. Cave: Khwangwala. Crops: josehzz (CC0).')),
 
 'maze-of-fear': dict(ad='Maze of Fear 3D', arka='maze-kapak.webp', yt=dict(tr='S3Xcz3EwWjE', en='Exeo5Ebk4JQ'), afis='maze-pembe.webp',
@@ -236,26 +237,48 @@ def graf(*x): return {'@context': 'https://schema.org', '@graph': list(x)}
 BASLIK = {'oldrose-town': ('çiftlik ve hikâye oyunu', 'cozy farming and story game'), 'maze-of-fear': ('korku ve labirent oyunu', 'first-person horror maze game'), 'hata-404': ('kule savunması oyunu', 'tower defense inside a PC'), 'crown-of-ash': ('piksel idle RPG', 'pixel idle RPG')}
 def oyun_ld(k, l):
     d, x, m = O[k], O[k][l], MAGAZA[k]; on = 'en/' if l == 'en' else ''
-    v = {'@type': ['VideoGame', 'MobileApplication'], 'name': d['ad'], 'url': f'{SITE}/{on}{k}.html', 'description': x['ozet'], 'inLanguage': l, 'image': f'{SITE}/assets/img/paylas-{k}.jpg', 'genre': x['tek'][0][1].split(', '), 'applicationCategory': 'GameApplication', 'operatingSystem': 'iOS' if m['ios'] and not m['play'] else 'Android', 'gamePlatform': 'iOS' if m['ios'] and not m['play'] else 'Android', 'author': {'@id': KISI['@id']}, 'publisher': {'@id': STUDYO['@id']}}
+    v = {'@type': ['VideoGame', 'MobileApplication'], 'name': d['ad'], 'url': f'{SITE}/{on}{k}.html', 'description': x['ozet'], 'inLanguage': l, 'image': f'{SITE}/assets/img/paylas-{k}.jpg', 'genre': x['tek'][0][1].split(', '), 'applicationCategory': 'GameApplication', 'operatingSystem': ('iOS, Android' if m['play'] else 'iOS') if m['ios'] else 'Android', 'gamePlatform': ('iOS, Android' if m['play'] else 'iOS') if m['ios'] else 'Android', 'author': {'@id': KISI['@id']}, 'publisher': {'@id': STUDYO['@id']}}
     if m['ios'] or m['play']: v['installUrl'] = m['ios'] or m['play']; v['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'url': m['ios'] or m['play']}
     return graf(v, STUDYO, KISI)
 
 def dugme(k, l):
     m, t = MAGAZA[k], Y[l]; b = ''
     if m['ios']: b += f'<a class="btn{"" if m["play"] else " ios"}" href="{m["ios"]}">{t["ios"]}</a>'
-    if m['play']: b += f'<a class="btn" href="{m["play"]}">{t["play"]}</a>'
+    if m['play']: b += f'<a class="btn play" href="{m["play"]}">{t["play"]}</a>'
     elif m['ios']: b += f'<a class="btn and" href="oyna.html#android">{t["yakin"]}</a>'  # her cihazda gorunur; test adimlarina gider
     return b or f'<a class="btn" href="{INSTA}">{t["haber"]}</a>'
 
+# Ana sayfa: Oldrose Town agirlikli. SOZ sirasi assets/img/koylu.png ile ayni; sozler wikideki sevilen hediyelere dayanir.
+SOZ = [('Aç mısın? Sofra hazır.','Hungry? The table is set.'),('Bana ayçiçeği getirene çiçek tacı var.','Bring me sunflowers and there’s a flower crown in it for you.'),('Altını severim. Balık buğulamaya da hayır demem.','I like gold. I won’t say no to steamed fish either.'),('Bir börekle dost oluruz.','One savory pastry and we’re friends.'),('Kristal mi buldun? Göster, göster!','You found a crystal? Show me, show me!'),('Bir bardak sütle günüm güzelleşir.','A glass of milk makes my whole day.'),('Ormanda çorba daha lezzetli olur.','Soup tastes better in the forest.'),('Mısır varsa ben de varım.','If there’s corn, I’m in.'),('Mısır ekmeğini kim yaptıysa eline sağlık.','Whoever made the cornbread, bless you.'),('Altın taşı getir, kazmanı konuşalım.','Bring me gold ore and we’ll talk about your pickaxe.')]
+# dogdugun ay: ay, is, resim (koylu-2.png ise 100+sira)
+AYIS = [(('Ocak','January'),('balıkçı','the fisher'),112),(('Şubat','February'),('çiftçi','the farmer'),2),(('Mart','March'),('madenci','the miner'),4),(('Nisan','April'),('aşçı','the cook'),0),(('Mayıs','May'),('arıcı','the beekeeper'),5),(('Haziran','June'),('muhtar','the village head'),110),(('Temmuz','July'),('kahveci','the teahouse keeper'),111),(('Ağustos','August'),('oduncu','the woodcutter'),6),(('Eylül','September'),('demirci','the blacksmith'),9),(('Ekim','October'),('çoban','the shepherd'),8),(('Kasım','November'),('değirmenci','the miller'),7),(('Aralık','December'),('dedikoducu','the town gossip'),101)]
+SAHNE = [('oldrose-hasat',('Ek, topla, sat','Plant, harvest, sell'),('Havuçla başla, karpuza kadar git. Ürünler kurumaz, geç kaldın diyen yok.','Start with carrots and work your way up to watermelons. Nothing withers, so you can’t be late.')),
+ ('oldrose-arilik.webp',('Arılığa uğra','Visit the bee yard'),('Salih’in kovanlarından bal süz, yan bahçedeki ağaçlardan meyve topla.','Strain honey from Salih’s hives and pick fruit in the orchard next door.')),
+ ('oldrose-kis-meydan',('Kar yağınca meydana koş','Snow day in the square'),('Kış gelince köy beyaza bürünür. Kartopunda Gül Nine’yi hafife alma.','Winter turns the village white. Don’t underestimate Granny Rose in a snowball fight.')),
+ ('oldrose-ev.webp',('Evini döşe','Make it home'),('Yatağın, soban, koca ayıcığın. Nereye ne koyacağına sen karar ver, kedi beğendiği yerde uyusun.','A bed, a stove, a giant teddy bear. Put things where you like and let the cat sleep where it pleases.')),
+ ('oldrose-sahil.webp',('Sahilde akşam et','Stay for the sunset'),('İskeleden olta at, deniz kabuğu topla, martıları dinle.','Cast a line from the pier, collect seashells and listen to the gulls.')),
+ ('oldrose-sehir',('Pembe otobüse bin','Catch the pink bus'),('Şehre in, vitrinlere bak, evine yeni eşyayla dön.','Head into the city, browse the shops and come home with something new.'))]
+def koylu_stil(n):  # tek kare: 32 piksellik resim, --o kat buyuk
+    b, i = ('-2', n - 100) if n >= 100 else ('', n); return b, i
 def anasayfa(l):
-    t = Y[l]; kok = '../' if l == 'en' else ''; x = O['oldrose-town'][l]
+    t = Y[l]; kok = '../' if l == 'en' else ''; x = O['oldrose-town'][l]; i = int(l == 'en'); T = lambda a, b: (a, b)[i]
     cumle = lambda k: O[k][l]['ozet'].split('. ')[-1 if k == 'maze-of-fear' else 0].rstrip('.') + '.'
     ot = ''.join(f'<a href="{k}.html">{img(kok, O[k].get("kucuk") or R(O[k]["arka"], l), "", SON)}<h3>{O[k]["ad"]}</h3><p class="soft">{cumle(k)}</p><p>{O[k][l]["durum"]}</p></a>' for k in SIRA[1:])
-    ust = f'''<div class="giris"><a href="oldrose-town.html">{img(kok, 'oldrose-logo.webp', 'Oldrose Town', LOGO)}</a><h1>{t['h1']}</h1><p>{x['ozet'].split('. ')[-1]} {x['durum']}.</p>
-<div class="sira">{dugme('oldrose-town', l)}<a href="oldrose-town.html">{t['incele']}</a></div></div>'''
-    return sayfa(l, 'index.html', t['baslik'], t['acik'], 'paylas-viscora.jpg', f'''<div class="tanit">{img(kok, 'viscora-logo.webp', 'Viscora Games', SON)}<div><p class="studyo">{t['studyo']}</p><div class="sira"><a href="cv.html">{t['ben']}</a></div></div></div>
-<section><h2>{t['oldrose']}</h2>{video('oldrose-town', l)}<div class="uclu">{''.join(f'<a href="oldrose-town.html" aria-label="{e(x["alt"][n])}">{img(kok, R(O["oldrose-town"]["kareler"][n], l), "", SON, "(max-width:860px) 240px, 360px")}</a>' for n in (0, 1, 3))}</div></section>
-<section id="oyunlar"><h2>{t['diger']}</h2><div class="oyunlar">{ot}</div></section>''', True, ust=ust, ld=graf({'@type': 'WebSite', 'name': 'Viscora Games', 'url': SITE + '/', 'inLanguage': ['tr', 'en'], 'publisher': {'@id': STUDYO['@id']}}, STUDYO, KISI))
+    yaprak = '<div class="yaprak" aria-hidden="true">' + '<i></i>' * 9 + '</div>'
+    ust = f"""{yaprak}<div class="giris"><a href="oldrose-town.html">{img(kok, 'oldrose-logo.webp', 'Oldrose Town', LOGO)}</a><h1>{t['h1']}</h1><p>{x['ozet'].split('. ')[-1]} {x['durum']}.</p>
+<div class="sira">{dugme('oldrose-town', l)}<a href="oldrose-town.html">{t['incele']}</a></div></div>"""
+    kisi = ''.join(f'<button type="button" style="--n:{n}" data-ad="{e(k[0][i])}" data-soz="{e(SOZ[n][i])}" aria-label="{e(k[0][i])}"><b></b></button>' for n, k in enumerate(KOYLU))
+    ay = ''.join('<button type="button" data-is="{}" data-r="{}" data-n="{}">{}</button>'.format(e(b[i]), *koylu_stil(r), a[i]) for a, b, r in AYIS)
+    satir = ''.join(f'<div class="satir"><div>{img(kok, R(g, l), "", SON)}</div><div><h3>{a[i]}</h3><p>{b[i]}</p></div></div>' for g, a, b in SAHNE)
+    return sayfa(l, 'index.html', t['baslik'], t['acik'], 'paylas-viscora.jpg', f"""<section><h2>{T('Kasabalılara dokun, konuşsunlar', 'Tap a villager and say hello')}</h2>
+<div class="yol"><div class="yolic"><p class="balon" aria-live="polite"><strong>{e(KOYLU[0][0][i])}</strong><span>{e(SOZ[0][i])}</span></p>{kisi}</div></div></section>
+<section><h2>{T('Kasabada seni neler bekliyor', 'What’s waiting in town')}</h2><div class="satirlar">{satir}</div></section>
+<section class="ayis"><div><h2>{T('Doğduğun ay, kasabadaki işin', 'Your birth month is your job in town')}</h2><div class="aylar">{ay}</div></div>
+<div class="sonuc" aria-live="polite" data-kalip="{T('{ay} doğumluysan kasabada {is} sensin.', 'Born in {ay}? In town, you’re {is}.')}" data-paylas="{T('Ben Oldrose Town’da {is} çıktım. Sen ne çıktın?', 'In Oldrose Town, I’m {is}. What are you?')}"><b></b><p>{T('Ayını seç, işin burada çıksın.', 'Pick your month to see your job.')}</p><button type="button" class="btn" hidden data-tamam="{T('Kopyalandı', 'Copied')}">{T('Arkadaşına sor', 'Ask a friend')}</button></div></section>
+<section><h2>{T('Fragman', 'Trailer')}</h2>{video('oldrose-town', l)}</section>
+<section class="cagri">{img(kok, 'kedi.png', '', '')}<div><h2>{T('Kedi seni kapıda bekliyor', 'The cat is waiting at the door')}</h2><p class="soft">{T('Oldrose Town ücretsiz. İnternetsiz de oynanır.', 'Oldrose Town is free, and it plays offline.')}</p><div class="sira">{dugme('oldrose-town', l)}<a href="wiki.html">Wiki</a></div></div></section>
+<section class="tanit">{img(kok, 'viscora-logo.webp', 'Viscora Games', SON)}<div><p class="studyo">{t['studyo']}</p><div class="sira"><a href="cv.html">{t['ben']}</a><a href="{INSTA}">{T('Yapım günlüğü Instagram’da', 'Follow the making of on Instagram')}</a></div></div></section>
+<section id="oyunlar" class="kucuk"><h2>{t['diger']}</h2><div class="oyunlar">{ot}</div></section>""", True, ust=ust, ld=graf({'@type': 'WebSite', 'name': 'Viscora Games', 'url': SITE + '/', 'inLanguage': ['tr', 'en'], 'publisher': {'@id': STUDYO['@id']}}, STUDYO, KISI))
 
 def video(k, l):
     d, t = O[k], Y[l]; kok = '../' if l == 'en' else ''; yt = d.get('yt', {}).get(l); izle = f'{d["ad"]}: {t["fragman"] if yt else t["oynanis"]}'
@@ -282,7 +305,7 @@ def oyna(l):  # Instagram biyografisindeki tek baglanti: viscoragame.com/oyna  (
     adim = lambda url, ad, not_: f'<li><div><a class="btn" href="{url}" target="_blank" rel="noopener">{ad}</a><p>{not_}</p></div></li>'
     ios = f'''<section class="pi"><h2>iPhone {T('ve', 'and')} iPad</h2><a class="btn" href="{m['ios']}">{T('App Store’dan indir', 'Download on the App Store')}</a>
 <p>{T('Ücretsiz. Avrupa Birliği ülkelerinde henüz yok.', 'Free. Not available in European Union countries yet.')}</p></section>'''
-    if m['play']: andr = f'<section class="pa"><h2>Android</h2><a class="btn" href="{m["play"]}">{T("Google Play’den indir", "Get it on Google Play")}</a><p>{T("Ücretsiz.", "Free.")}</p></section>'
+    if m['play']: andr = f'<section class="pa" id="android"><h2>Android</h2><a class="btn" href="{m["play"]}">{T("Google Play’den indir", "Get it on Google Play")}</a><p>{T("Ücretsiz. Avrupa Birliği ülkelerinde henüz yok.", "Free. Not available in European Union countries yet.")}</p></section>'
     else:
         yol = f"viscoragame.com/{'en/' if l == 'en' else ''}oyna"; chrome = f'intent://{yol}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2F{yol.replace("/", "%2F")}%3Fadim;end'
         hediye = f'''<div class="hediye"><img src="{kok}assets/img/hediye-bisiklet.webp" width="256" height="176" alt=""><p><b>{T('İlk 50 test oyuncusuna bisiklet hediye!', 'A free bike for the first 50 testers!')}</b> {T('Oyunun başındaki kısa rehberi bitirince bisikletin çiftliğinde seni bekliyor olacak.', 'Finish the short guide at the start of the game and your bike will be waiting on your farm.')}</p></div>''' if TEST_HEDIYE else ''
@@ -311,7 +334,7 @@ def cv(l):
 
 def basin(l):
     t, x = Y[l], O['oldrose-town'][l]; kok = '../' if l == 'en' else ''; T = lambda a, b: a if l == 'tr' else b
-    bilgi = [(T('Oyun', 'Game'), 'Oldrose Town'), (T('Geliştirici', 'Developer'), 'Viscora Games (Hamza Eren Karkın), Türkiye')] + x['tek'][:3] + [x['tek'][5], (T('App Store', 'App Store'), f'<a href="{MAGAZA["oldrose-town"]["ios"]}">{kisalt(MAGAZA["oldrose-town"]["ios"])}</a>'), (T('Fragman', 'Trailer'), f'<a href="https://www.youtube.com/watch?v=55dumhNYt6M">youtube.com/watch?v=55dumhNYt6M</a>'), (T('İletişim', 'Contact'), f'<a href="mailto:{MAIL}">{MAIL}</a>')]
+    bilgi = [(T('Oyun', 'Game'), 'Oldrose Town'), (T('Geliştirici', 'Developer'), 'Viscora Games (Hamza Eren Karkın), Türkiye')] + x['tek'][:3] + [x['tek'][5], (T('App Store', 'App Store'), f'<a href="{MAGAZA["oldrose-town"]["ios"]}">{kisalt(MAGAZA["oldrose-town"]["ios"])}</a>')] + ([('Google Play', f'<a href="{MAGAZA["oldrose-town"]["play"]}">{kisalt(MAGAZA["oldrose-town"]["play"])}</a>')] if PLAY_ACIK else []) + [(T('Fragman', 'Trailer'), f'<a href="https://www.youtube.com/watch?v=55dumhNYt6M">youtube.com/watch?v=55dumhNYt6M</a>'), (T('İletişim', 'Contact'), f'<a href="mailto:{MAIL}">{MAIL}</a>')]
     zipad = T('oldrose-town-basin-kiti.zip', 'oldrose-town-press-kit.zip')
     kar = ''.join(f'<a href="{kok}assets/img/{R(n, l)}">{img(kok, R(n, l), a, SON)}</a>' for n, a in zip(O['oldrose-town']['kareler'], x['alt']))
     return sayfa(l, 'press.html', T('Oldrose Town basın kiti | Viscora Games', 'Oldrose Town press kit | Viscora Games'), T('Oldrose Town basın kiti: oyun bilgileri, tanıtım metni, logolar ve ekran görüntüleri.', 'Oldrose Town press kit: fact sheet, description, logos and screenshots.'), 'paylas-oldrose-town.jpg', f'''<div class="kapak"><h1>{T('Oldrose Town basın kiti', 'Oldrose Town press kit')}</h1><p class="soft">{T('Oyunu haber yapmak, incelemek ya da videosunu çekmek isteyenler için. Buradaki görselleri oyunla ilgili içeriklerinde kullanabilirsin.', 'For anyone writing about, reviewing or recording the game. You are welcome to use these images in your coverage.')}</p>
