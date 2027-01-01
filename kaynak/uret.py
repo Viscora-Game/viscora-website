@@ -397,5 +397,10 @@ for l in ('tr', 'en'):
     for ad, m in zip(ADLAR, [anasayfa(l)] + [oyun(k, l) for k in O] + [wiki(l), cv(l), basin(l), oyna(l)]): yaz(on + ad, m)
 t = Y['tr']; h = sayfa('tr', 'index.html', '404 | Viscora Games', t['yokp'], 'paylas-viscora.jpg', f'<div class="kapak"><h1>{t["yok"]}</h1><p class="soft">{t["yokp"]}</p><div class="sira"><a class="btn" href="index.html">{t["yokb"]}</a><a href="en/index.html" lang="en">Home in English</a></div></div>')
 yaz('404.html', re.sub(r'<link rel="(canonical|alternate)"[^>]*>', '', h).replace('<title>', '<base href="/"><meta name="robots" content="noindex"><title>'))
-yaz('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}/{on}{a.replace("index.html", "")}</loc></url>' for on in ('', 'en/') for a in ADLAR) + '</urlset>\n')
+def degisim(f):  # sayfanin git'teki son degisiklik tarihi; git yoksa bos
+    import subprocess
+    try: g = subprocess.run(['git', '-C', S, 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip()
+    except OSError: g = ''
+    return f'<lastmod>{g}</lastmod>' if g else ''
+yaz('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}/{on}{a.replace("index.html", "")}</loc>{degisim(on + a)}</url>' for on in ('', 'en/') for a in ADLAR) + '</urlset>\n')
 print('Tamam:', 2 * len(ADLAR), 'sayfa')
