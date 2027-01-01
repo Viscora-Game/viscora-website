@@ -278,7 +278,7 @@ def anasayfa(l):
 <section><h2>{T('Fragman', 'Trailer')}</h2>{video('oldrose-town', l)}</section>
 <section class="cagri">{img(kok, 'kedi.png', '', '')}<div><h2>{T('Kedi seni kapıda bekliyor', 'The cat is waiting at the door')}</h2><p class="soft">{T('Oldrose Town ücretsiz. İnternetsiz de oynanır.', 'Oldrose Town is free, and it plays offline.')}</p><div class="sira">{dugme('oldrose-town', l)}<a href="wiki.html">Wiki</a></div></div></section>
 <section class="tanit">{img(kok, 'viscora-logo.webp', 'Viscora Games', SON)}<div><p class="studyo">{t['studyo']}</p><div class="sira"><a href="cv.html">{t['ben']}</a><a href="{INSTA}">{T('Yapım günlüğü Instagram’da', 'Follow the making of on Instagram')}</a></div></div></section>
-<section id="oyunlar" class="kucuk"><h2>{t['diger']}</h2><div class="oyunlar">{ot}</div></section>""", True, ust=ust, ld=graf({'@type': 'WebSite', 'name': 'Viscora Games', 'url': SITE + '/', 'inLanguage': ['tr', 'en'], 'publisher': {'@id': STUDYO['@id']}}, STUDYO, KISI))
+<section id="oyunlar" class="kucuk"><h2>{t['diger']}</h2><div class="oyunlar">{ot}</div></section>""", True, ust=ust, ld=graf({'@type': 'WebSite', 'name': 'Viscora Games', 'alternateName': ['Viscora', 'viscoragame.com'], 'url': SITE + '/', 'inLanguage': ['tr', 'en'], 'publisher': {'@id': STUDYO['@id']}}, STUDYO, KISI))
 
 def video(k, l):
     d, t = O[k], Y[l]; kok = '../' if l == 'en' else ''; yt = d.get('yt', {}).get(l); izle = f'{d["ad"]}: {t["fragman"] if yt else t["oynanis"]}'
